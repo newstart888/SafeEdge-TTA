@@ -1,0 +1,7 @@
+backbone,diagnostic,bank,target_correct,frames,changed,monitor_n
+r18,T3A warm initialization,source,1550,6644,170,2000
+r18,T3A warm initialization,validation,1550,6644,243,2000
+r18,T3A same-frame,,1569,6644,,
+r50,T3A warm initialization,source,1815,6644,56,2000
+r50,T3A warm initialization,validation,1815,6644,79,2000
+r50,T3A same-frame,,1878,6644,,

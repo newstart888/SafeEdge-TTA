@@ -1,0 +1,11 @@
+{
+  "time": "2026-11-28T09:57:55.816691+00:00",
+  "sha256": {
+    "predictor_study/PROTOCOL.md": "5a51878de3d6be66f3ffd0b47e62e1b45710d72a83a98e38a84fa02b3eabe1c6",
+    "transfer/locked/targets.csv": "0c6e095558f6285d0d399b03a0788b3dd3d75a5bf2b98fbe1d8051397447cfff",
+    "transfer/locked/monitors.csv": "43a9107289a384d75a49e5358c1466d3a50bb9b51734dcb75acffd2a40d14a5e",
+    "transfer/locked/rules.json": "3ef93822323f5ce88eb993b3374b598ade5ee50c869763571153df15a8498277",
+    "transfer/locked/sha256.json": "32b262c1f9c4394ffebb47106b06df28b7fff86d0277745b60cb257b796334d8",
+    "evidence/from_pixels/iteration/imagenet/manifest.json": "a8aed73677d0bfc039476fc522c35d2cae3880474eb1dd5812824632226570ea"
+  }
+}

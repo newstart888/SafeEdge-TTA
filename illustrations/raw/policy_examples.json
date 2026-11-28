@@ -1,0 +1,86 @@
+{
+  "calibration": {
+    "frame": {
+      "draws": 4000,
+      "rank": 178,
+      "units": 14994,
+      "box_radius": 0.05594233524449396,
+      "vote_gap": 0.004177446964289635
+    },
+    "segment": {
+      "draws": 200,
+      "rank": 5,
+      "units": 746,
+      "box_radius": 0.0026301100410192372,
+      "vote_gap": 0.0001816515253413435
+    }
+  },
+  "budget": 0.05,
+  "confidence": 0.95,
+  "session": 3,
+  "source_session": 9,
+  "window": 16,
+  "full_vote_strength": 0.1378870006225246,
+  "batch": 64,
+  "quantization": 4096,
+  "box": {
+    "low": [
+      -53,
+      -21,
+      -13,
+      -4,
+      -2,
+      -2,
+      -1,
+      -1
+    ],
+    "high": [
+      0,
+      37,
+      33,
+      25,
+      2,
+      3,
+      1,
+      0
+    ],
+    "proposal": [
+      -120,
+      20,
+      -58,
+      37,
+      35,
+      207,
+      -50,
+      24
+    ],
+    "published": [
+      -53,
+      20,
+      -13,
+      25,
+      2,
+      3,
+      -1,
+      0
+    ]
+  },
+  "targets": [
+    {
+      "frame_id": 129,
+      "gap": 0.0046046655469198505,
+      "frozen": 2,
+      "vote": 1,
+      "routed": 2,
+      "true_object": 1
+    },
+    {
+      "frame_id": 170,
+      "gap": 0.0015694178864590902,
+      "frozen": 40,
+      "vote": 1,
+      "routed": 1,
+      "true_object": 1
+    }
+  ]
+}

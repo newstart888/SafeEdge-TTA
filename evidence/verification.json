@@ -1,0 +1,22 @@
+{
+  "clean_tempdir": true,
+  "replayed_from_features": [
+    "video/evaluate.py",
+    "video/shots/segment_eval.py",
+    "video/shots/census.py"
+  ],
+  "matched_appearance_arrays": 36,
+  "recalibration_records_equal": 40000,
+  "regenerated_files_equal": [
+    "hardware_timing.csv",
+    "history.csv",
+    "history_rows.tex",
+    "recalibration_summary.csv",
+    "segment_exposure.pdf",
+    "segment_exposure.png",
+    "segment_exposure.svg",
+    "segment_outcomes.csv",
+    "segment_rows.tex",
+    "segment_source_data.csv"
+  ]
+}

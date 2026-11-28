@@ -1,0 +1,12 @@
+{
+  "inputs": [
+    "core_raw.npz",
+    "vid_raw.npz"
+  ],
+  "outputs": {
+    "summary.csv": "179fd6329f5b4fb1c57e8f84cc5679a2458d9b1a70cb7df2682d87cee7ad168c",
+    "paired.csv": "7f907f8cdcc431f1b1e57704c9862bd03fb796944ac93db9c9366c57f1d6b2e3",
+    "per_recording.csv": "57a733c50cb6f27c1835c48af97ae8aa054afe0c8ded06cecda54ffb23cbed16",
+    "reset_rows.tex": "0bd1ee9bf9488478f85bcfce19fdd6d69704ac16520a90a53f65b0d195321a4e"
+  }
+}

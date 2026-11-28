@@ -1,0 +1,16 @@
+# Shared artwork settings. The print PDFs use the installed Times New Roman fonts.
+font.family: serif
+font.serif: Times New Roman, Liberation Serif, DejaVu Serif
+mathtext.fontset: custom
+mathtext.rm: serif
+mathtext.it: serif:italic
+mathtext.bf: serif:bold
+pdf.fonttype: 42
+ps.fonttype: 42
+svg.fonttype: none
+axes.spines.left: True
+axes.spines.right: True
+axes.spines.bottom: True
+axes.spines.top: True
+xtick.top: False
+ytick.right: False

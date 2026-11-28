@@ -1,0 +1,127 @@
+[
+  {
+    "record": "raw/box_traces.npz",
+    "origin": "iteration/video/shots/evidence.npz",
+    "sha256": "d0458f7549fea9e1f5a8f629de02b67a971528038a7d4a895e669ef2e309fce7"
+  },
+  {
+    "record": "raw/box_envelopes.csv",
+    "origin": "iteration/video/shots/envelopes.csv",
+    "sha256": "9b693b41280deb4ad976f7f2bd53065ce277c44c562b82cc22870119d2e73946"
+  },
+  {
+    "record": "raw/box_sessions.csv",
+    "origin": "iteration/video/shots/streams.csv",
+    "sha256": "b2df24177af6ecac00b4481f22c13852e377a37565ec42f895b9cb43c157134e"
+  },
+  {
+    "record": "raw/box_census.csv",
+    "origin": "iteration/video/shots/exact_census.csv",
+    "sha256": "48b04c2b673517f2862c72b9c82e0e108208298b13609ce7bd2ce627e3155c17"
+  },
+  {
+    "record": "raw/vote_segment_sessions.csv",
+    "origin": "iteration/temporal/core50/shot_route/session_results.csv",
+    "sha256": "e12da9e8e8b5ae58016ca2868ba3677c4d9bae028b873a924f0402bde5cd499d"
+  },
+  {
+    "record": "raw/vote_segment_intervals.csv",
+    "origin": "iteration/temporal/core50/shot_route/summary.csv",
+    "sha256": "c4dad5b00ab1527b96e9a443c5e5fe6b741f160ed8572484ea20064c5d155bb4"
+  },
+  {
+    "record": "raw/core_sessions.csv",
+    "origin": "iteration/temporal/core50/sessions.csv",
+    "sha256": "114d4e7056ec90318fd934f4b4c64f0e4603c0bd41cc6cc27b9593572bf919bb"
+  },
+  {
+    "record": "raw/vid_orders.csv",
+    "origin": "iteration/temporal/vid/temporal_streams.csv",
+    "sha256": "a989bbcfe8087bc4e3e7a784125663f9aae47c4b38a02e02fc8c121ebb465883"
+  },
+  {
+    "record": "raw/routing_accuracy.csv",
+    "origin": "iteration/temporal/routing/streams.csv",
+    "sha256": "24c3101ccae3a4b44be8372f5838a42d1c077f5ca309549b970ab16badb7ee38"
+  },
+  {
+    "record": "raw/routing_risk.csv",
+    "origin": "iteration/temporal/routing/source_risk.csv",
+    "sha256": "6744b067cd82d4cdf85e3bf80542fd589fc4e78f900b2bb1bf3596b0e07332e2"
+  },
+  {
+    "record": "raw/routing_intervals.csv",
+    "origin": "iteration/temporal/routing/paired.csv",
+    "sha256": "6e9bcc6566b15e20d21bcb07d401f611fab57dabbc7935d8d94ad40454317614"
+  },
+  {
+    "record": "raw/control_accuracy.csv",
+    "origin": "iteration/temporal/routing/control/streams.csv",
+    "sha256": "93c0655af28af40800831856b256c2317911a07aea7e6a13b8e7b72c47de9309"
+  },
+  {
+    "record": "raw/control_risk.csv",
+    "origin": "iteration/temporal/routing/control/source_risk.csv",
+    "sha256": "1729939a033454578f71240c46e18033a4987262149a52d0cdd72bfcd63783cf"
+  },
+  {
+    "record": "raw/control_intervals.csv",
+    "origin": "iteration/temporal/routing/control/paired.csv",
+    "sha256": "08b8241e8f1169f3aa9c28bc07a915fd3ba6207eaab33b7d97034e7fb7e5d2ec"
+  },
+  {
+    "record": "raw/control_thresholds.json",
+    "origin": "iteration/temporal/routing/control/calibration.json",
+    "sha256": "782b673955bf0e7267cc92ac884380456ed0036709e2b0898895a0e009b27407"
+  },
+  {
+    "record": "raw/hardware_labelled_masks.npz",
+    "origin": "iteration/certificate/labelled_audit/board_masks.npz",
+    "sha256": "61ed0a7d1c9a8ca61c6d00d9fd68e01497ae6b0bbb75cf27f059fe9f4e38680f"
+  },
+  {
+    "record": "raw/hardware_labelled_counts.csv",
+    "origin": "iteration/certificate/labelled_audit/board.csv",
+    "sha256": "1a82023b4d2af0c6d86d3de7c10a27e5dcee4cc62b6f030fa987a41fcb4b4bfe"
+  },
+  {
+    "record": "raw/hardware_expected.npz",
+    "origin": "iteration/certificate_hardware/reports/expected.npz",
+    "sha256": "48e24a4fff3a224069e7f6fb49b0266423197683670c93e092ecdaf2ff71f697"
+  },
+  {
+    "record": "raw/hardware_hybrid.npz",
+    "origin": "iteration/certificate_hardware/reports/hybrid_live.npz",
+    "sha256": "92b1e0832e7b4b60adba67032d6033f0264bb4e3fdcfa98ffc841257c8aa9c13"
+  },
+  {
+    "record": "raw/hardware_local.npz",
+    "origin": "iteration/certificate_hardware/reports/paired_live.npz",
+    "sha256": "2ad4d18af9b091c9d138d3b46e7898ec35b224c255dfe1f741087cffd2cd1435"
+  },
+  {
+    "record": "raw/hardware_readbacks.csv",
+    "origin": "iteration/certificate_hardware/reports/hybrid_physical.csv",
+    "sha256": "b27ccf1207374bf79b9732a0addb56c56ae007e3701268ab6bac722ea21909be"
+  },
+  {
+    "record": "raw/hardware_scoring.json",
+    "origin": "iteration/certificate_hardware/reports/offline_npu_score.json",
+    "sha256": "bdc5cf89b7b5ab84b07c72983e8916b5ece3acfca64f9b5a00549ff15783fa20"
+  },
+  {
+    "record": "raw/hardware_bounds.json",
+    "origin": "iteration/certificate_hardware/reports/npu_bounds.json",
+    "sha256": "792ca646bd325efef9eb919c212fbde5213dc453a0590aad2fd8265d527691b0"
+  },
+  {
+    "record": "raw/hardware_verified.json",
+    "origin": "iteration/certificate_hardware/reports/verified.json",
+    "sha256": "febf028fdf0129a2de53b2639ed6a70e186e1c68e892c66a621c8432363fb325"
+  },
+  {
+    "record": "raw/cifar_calibration_trials.csv",
+    "origin": "iteration/certificate/cifar_results/calibration_stress.csv",
+    "sha256": "29ea3eb3ab57adec015934e8dabb06061b33a1fb6ff7bcecc4302b7426c19114"
+  }
+]

@@ -1,0 +1,91 @@
+{
+  "source_sha256": "2b8823f3e20d73c842e286d13cb0df48af747d995cf49b95be4400b896130bc0",
+  "banks_per_unit": 10000,
+  "total_rule_bank_records": 40000,
+  "all_pairs_nested": true,
+  "quantile_levels": [
+    0,
+    0.025,
+    0.5,
+    0.975,
+    1
+  ],
+  "results": {
+    "frame": {
+      "tolerance": {
+        "population": 14994,
+        "banks": 10000,
+        "exceeded": 487,
+        "exceeded_pct": 4.87,
+        "exact_95_mc_interval_pct": [
+          4.456333478185036,
+          5.31019487524322
+        ],
+        "mean_exposure_pct": 4.449036281179139,
+        "exposure_quantiles_pct": [
+          3.3146591970121384,
+          3.828197945845005,
+          4.441776710684274,
+          5.115379485127384,
+          5.73562758436708
+        ]
+      },
+      "empirical": {
+        "population": 14994,
+        "banks": 10000,
+        "exceeded": 5149,
+        "exceeded_pct": 51.49,
+        "exact_95_mc_interval_pct": [
+          50.50513907528475,
+          52.47399271912706
+        ],
+        "mean_exposure_pct": 5.024328398025877,
+        "exposure_quantiles_pct": [
+          3.7681739362411633,
+          4.368414032279579,
+          5.015339469120982,
+          5.73562758436708,
+          6.289182339602507
+        ]
+      }
+    },
+    "segment": {
+      "tolerance": {
+        "population": 746,
+        "banks": 10000,
+        "exceeded": 233,
+        "exceeded_pct": 2.33,
+        "exact_95_mc_interval_pct": [
+          2.0432779033911332,
+          2.6449255583503297
+        ],
+        "mean_exposure_pct": 2.4220241286863273,
+        "exposure_quantiles_pct": [
+          0.13404825737265416,
+          0.8042895442359249,
+          2.278820375335121,
+          4.959785522788204,
+          8.847184986595174
+        ]
+      },
+      "empirical": {
+        "population": 746,
+        "banks": 10000,
+        "exceeded": 5663,
+        "exceeded_pct": 56.63,
+        "exact_95_mc_interval_pct": [
+          55.65185776385897,
+          57.60427879393972
+        ],
+        "mean_exposure_pct": 5.415576407506703,
+        "exposure_quantiles_pct": [
+          1.3404825737265416,
+          2.680965147453083,
+          5.227882037533512,
+          8.981233243967829,
+          12.600536193029491
+        ]
+      }
+    }
+  }
+}

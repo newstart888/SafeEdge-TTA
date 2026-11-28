@@ -1,0 +1,22 @@
+{
+  "draws": 8000,
+  "batch_size": 64,
+  "inference": "FP32 native logits, float64 score computation",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "cuda": "12.8",
+  "cudnn": 90701,
+  "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)",
+  "weights_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+  "python": "3.12.7",
+  "torch": "2.7.1+cu128",
+  "torchvision": "0.22.1+cu128",
+  "pillow": "12.3.0",
+  "numpy": "2.5.5",
+  "zero_backup_file_ids": 78,
+  "selected_in_zero_backup": 0,
+  "black_draws": 0,
+  "score_sha256": "74cac3c49cfd9033c77f17a2e6ca56c895bb71c90b6c7f8fbffe9750c177c153",
+  "protocol_lock_sha256": "d52fd886b9932d6cce56d07fe0ffc55d525f704899e6658feb77af427a00805a",
+  "score_script_sha256": "b39159420f9dbc17576aea37a1ad29c439d934f369408952e1f01fd63e334258"
+}

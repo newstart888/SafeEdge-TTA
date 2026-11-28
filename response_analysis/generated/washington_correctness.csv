@@ -1,0 +1,12 @@
+category,objects,frames,frozen_correct,margin_cert_correct,margin_cert_fixed_vs_frozen,margin_cert_spoiled_vs_frozen,msp_cert_correct,msp_cert_fixed_vs_frozen,msp_cert_spoiled_vs_frozen,margin_emp5_correct,margin_emp5_fixed_vs_frozen,margin_emp5_spoiled_vs_frozen,both_correct,softmax_only_correct,margin_only_correct,both_wrong
+ALL,50,6644,1383,1486,121,18,1554,213,42,1489,126,20,1428,126,58,5032
+banana,4,569,240,278,40,2,311,83,12,280,42,2,261,50,17,241
+bell_pepper,6,764,490,508,21,3,529,43,4,507,21,4,502,27,6,229
+binder,3,426,16,17,3,2,17,3,2,17,3,2,16,1,1,408
+coffee_mug,8,982,120,132,12,0,144,24,0,134,14,0,126,18,6,832
+lemon,6,758,2,1,0,1,1,0,1,1,0,1,1,0,0,757
+mushroom,3,458,1,1,0,0,0,0,1,1,0,0,0,0,1,457
+orange,4,571,18,11,1,8,5,1,14,10,1,9,4,1,7,559
+pitcher,3,337,51,56,5,0,59,8,0,56,5,0,55,4,1,277
+rubber_eraser,4,630,0,0,0,0,0,0,0,0,0,0,0,0,0,630
+water_bottle,9,1149,445,482,39,2,488,51,8,483,40,2,463,25,19,642

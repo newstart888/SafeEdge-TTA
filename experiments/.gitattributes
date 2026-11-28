@@ -1,0 +1,6 @@
+# Preserve exact bytes for the local pre-analysis lock on every checkout.
+PROTOCOL.md -text
+freeze.py -text
+parameters.json -text
+split.csv -text
+LOCK.json -text

@@ -1,0 +1,4 @@
+session,object_id,frame_id,native_gap,frozen_class,full_vote_class,preceding_class_1_count,history_length,frame_routed_class,segment_routed_class
+3,1,129,0.0046046655469198505,2,1,15,16,2,2
+3,1,170,0.0015694178864590902,40,1,16,16,1,40
+3,1,267,4.161970586630259e-05,4,1,14,16,1,1

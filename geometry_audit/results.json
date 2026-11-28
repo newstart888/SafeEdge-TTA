@@ -1,0 +1,46 @@
+{
+  "appearance": {
+    "population": 14994,
+    "calibration_draws": 4000,
+    "rank": 178,
+    "smaller_than_runner_up": 6730,
+    "policies": {
+      "all_rivals": {
+        "radius": 0.05594233524449396,
+        "marked": 586,
+        "exposed": 586,
+        "missed": 0
+      },
+      "runner_up_only": {
+        "radius": 0.058244481748255375,
+        "marked": 600,
+        "exposed": 608,
+        "missed": 8
+      }
+    },
+    "max_critical_difference": 2.095545958979983e-15,
+    "max_margin_difference": 1.6653345369377348e-16
+  },
+  "calibration": {
+    "frame": {
+      "population": 14994,
+      "draws": 4000,
+      "rank": 178,
+      "first_excess_score": 0.005075555372841822,
+      "safe_draws_in_population": 750,
+      "exact_failure_probability": 0.04872341713605522,
+      "simulation_banks": 10000,
+      "simulation_exceedances": 487
+    },
+    "segment": {
+      "population": 746,
+      "draws": 200,
+      "rank": 5,
+      "first_excess_score": 0.00027084031011354037,
+      "safe_draws_in_population": 38,
+      "exact_failure_probability": 0.023269802959998497,
+      "simulation_banks": 10000,
+      "simulation_exceedances": 233
+    }
+  }
+}

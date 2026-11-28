@@ -1,0 +1,33 @@
+{
+  "pool": {
+    "population": 14994,
+    "calibration_draws": 4000,
+    "tolerance_rank": 178,
+    "cutoff": 0.058244481748255375,
+    "exposed_all": 608,
+    "exposed_shortcut": 600,
+    "missed": 8,
+    "nonrunner_strictly_first": 6730
+  },
+  "exemplar": {
+    "pool_position": 13215,
+    "object": 45,
+    "frame": 20,
+    "frozen_winner": 28,
+    "first_rival": 16,
+    "first_rival_frozen_rank": 3,
+    "runner_up": 36,
+    "gap_first": 0.007445002751669733,
+    "gap_runner": 0.004819583130430072,
+    "support_first": 0.13593125905623998,
+    "support_runner": 0.03801500798720118,
+    "first_tie": 0.0547703508623388,
+    "runner_tie": 0.12678106320673982,
+    "exemplar": true
+  },
+  "sha256": {
+    "geometry_audit/inputs.npz": "4b4cc4066eadd57623dc3d96126f687556b1262c53b02bc886abaf0622b8fb98",
+    "evidence/raw/geometry_and_ids.npz": "4efb39633762362c9651abb320505973aad542f0289afe7cf832b66acfe81824",
+    "evidence/raw/box_traces.npz": "d0458f7549fea9e1f5a8f629de02b67a971528038a7d4a895e669ef2e309fce7"
+  }
+}

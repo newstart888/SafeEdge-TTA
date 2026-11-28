@@ -1,0 +1,28 @@
+{
+  "rank": 178,
+  "radius": 0.1639076853501242,
+  "lo_int": [
+    -126,
+    -29,
+    -53,
+    -9,
+    -14,
+    -3,
+    -2,
+    -14
+  ],
+  "hi_int": [
+    0,
+    120,
+    73,
+    9,
+    21,
+    2,
+    6,
+    0
+  ],
+  "draws": 4000,
+  "unique_draws": 3896,
+  "monitor_envelope_pct": 3.6999999999999997,
+  "cal_features": "RKNN ResNet18, 112x112, same opaque encoder as target"
+}

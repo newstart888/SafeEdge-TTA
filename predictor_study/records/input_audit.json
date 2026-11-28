@@ -1,0 +1,37 @@
+{
+  "source_rows": 8200,
+  "unique_source_files": 8186,
+  "files_with_empty_payload": 0,
+  "r18": {
+    "finite": true,
+    "calibration_rank_178": 0.1482410430908203,
+    "archived_feature_cache_sha256": "a3ae39db3e604f56b0518dfa7ea1efedc8b89b5a5ccf6fc7e52e7e4fefed97e2"
+  },
+  "r50": {
+    "finite": true,
+    "calibration_rank_178": 0.2936234474182129,
+    "archived_feature_cache_sha256": "4a88e8516fa76424e4002bd09a67a7a37b21fc8175a860c432f767b65f12264b"
+  },
+  "monitor_reencoding": {
+    "source": {
+      "n": 2000,
+      "frozen_top1_differences": 4,
+      "median_max_logit_difference": 0.0003856271505355835,
+      "max_logit_difference": 1.680276870727539,
+      "max_logit_difference_above_point_one": 417
+    },
+    "validation": {
+      "n": 2000,
+      "frozen_top1_differences": 0,
+      "median_max_logit_difference": 3.24249267578125e-05,
+      "max_logit_difference": 0.769322395324707,
+      "max_logit_difference_above_point_one": 166
+    }
+  },
+  "prior_target_native_differences": {
+    "frozen": 0,
+    "vote": 0,
+    "margin_cert": 0,
+    "margin_emp5": 0
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "anchor": {
+    "target_top1": 38.41145833333333,
+    "source_ever_pct": 13.15,
+    "images": 9984,
+    "replicates": 2,
+    "distinct_batches": 156,
+    "verified_predictions": 19968,
+    "choices": [
+      90,
+      20,
+      46
+    ],
+    "batch_ms_p50_p95": [
+      249.23146350000002,
+      249.89724114999999
+    ],
+    "frames_per_second": 256.65421805107206,
+    "guard_us_p50_p95": [
+      207.956,
+      329.54979999999995
+    ],
+    "projection_us_p50_p95": [
+      141.165,
+      146.06515
+    ]
+  },
+  "box": {
+    "target_top1": 38.26121794871795,
+    "source_ever_pct": 2.75,
+    "images": 9984,
+    "replicates": 2,
+    "distinct_batches": 156,
+    "verified_predictions": 19968,
+    "choices": [
+      78,
+      17,
+      61
+    ],
+    "batch_ms_p50_p95": [
+      249.115646,
+      249.7626229
+    ],
+    "frames_per_second": 256.7653504016186,
+    "guard_us_p50_p95": [
+      94.791,
+      98.55335
+    ],
+    "projection_us_p50_p95": [
+      141.456,
+      146.54639999999998
+    ]
+  },
+  "hybrid": {
+    "target_top1": 38.26121794871795,
+    "verified_predictions": 9984,
+    "verified_states": 156,
+    "cycles_per_transaction": 73,
+    "batch_ms_p50_p95": [
+      253.699342,
+      265.81453150000004
+    ],
+    "jtag_us_p50_p95": [
+      4044.5,
+      14764.25
+    ]
+  }
+}

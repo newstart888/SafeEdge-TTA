@@ -1,0 +1,4 @@
+policy,source_n,initial_correct,initial_wrong,ever_changed,initial_correct_ever_lost,initial_wrong_ever_corrected,initial_wrong_ever_changed_never_correct,loss_pct_of_initial_correct,correction_pct_of_initial_wrong,changed_only_pct_of_initial_wrong
+frozen,2000,993,1007,0,0,0,0,0.0,0.0,0.0
+anchor,2000,993,1007,263,40,51,172,4.028197381671702,5.06454816285998,17.080436941410127
+box,2000,993,1007,55,7,13,35,0.7049345417925479,1.2909632571996028,3.4756703078450846

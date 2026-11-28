@@ -1,0 +1,14 @@
+{
+  "core": {
+    "recordings": 150,
+    "target_decisions": 314804,
+    "checked_monitor_row_trajectory_pairs": 17554,
+    "raw_sha256": "6a73a3e6ac9ff0c4ec126328e26b9ce44e849eb9c78d0dc5c987b0e81805992a"
+  },
+  "vid": {
+    "recordings": 1109,
+    "target_decisions": 155253,
+    "checked_monitor_row_trajectory_pairs": 159396,
+    "raw_sha256": "23c049cff48dfd79ca24899a7ca755e2a2e30927708b7792626a4783474c19f8"
+  }
+}

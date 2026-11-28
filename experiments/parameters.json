@@ -1,0 +1,30 @@
+{
+  "core": {
+    "thresholds": {
+      "margin_cert": 0.004177446964289635,
+      "margin_emp5": 0.004837077445559418,
+      "msp_cert": 0.02321321229561357
+    },
+    "calibration_selected": {
+      "margin_cert": 177,
+      "margin_emp5": 202,
+      "msp_cert": 176,
+      "frozen": 0
+    },
+    "vote_strength": 0.1378870006225246
+  },
+  "vid": {
+    "thresholds": {
+      "margin_cert": 0.14770793914780148,
+      "margin_emp5": 0.162523627281189,
+      "msp_cert": 0.21926031664717394
+    },
+    "calibration_selected": {
+      "margin_cert": 177,
+      "margin_emp5": 200,
+      "msp_cert": 177,
+      "frozen": 0
+    },
+    "vote_strength": 2.8344125747680664
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "tolerance": {
+    "cal_eligible": 177,
+    "source_eligible": 88,
+    "validation_eligible": 152
+  },
+  "empirical": {
+    "cal_eligible": 200,
+    "source_eligible": 99,
+    "validation_eligible": 171
+  }
+}

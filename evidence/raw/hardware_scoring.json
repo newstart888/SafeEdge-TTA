@@ -1,0 +1,62 @@
+{
+  "anchor": {
+    "target_top1": 38.41145833333333,
+    "target_correct": 3835,
+    "target_corrupt": 25.308098591549292,
+    "decisions": [
+      90,
+      20,
+      46
+    ],
+    "source_examples": 2000,
+    "ever_count": 263,
+    "ever_pct": 13.15,
+    "ever_served_pct": 13.15,
+    "max_state_pct": 6.45,
+    "mean_served_pct": 2.62275641025641,
+    "frozen_source_top1": 49.65,
+    "mean_served_source_top1": 49.744551282051276,
+    "worst_source_top1": 49.5,
+    "final_source_top1": 49.65
+  },
+  "box": {
+    "target_top1": 38.26121794871795,
+    "target_correct": 3820,
+    "target_corrupt": 24.955985915492956,
+    "decisions": [
+      78,
+      17,
+      61
+    ],
+    "source_examples": 2000,
+    "ever_count": 55,
+    "ever_pct": 2.75,
+    "ever_served_pct": 2.75,
+    "max_state_pct": 1.5,
+    "mean_served_pct": 0.6253205128205128,
+    "frozen_source_top1": 49.65,
+    "mean_served_source_top1": 49.75608974358974,
+    "worst_source_top1": 49.45,
+    "final_source_top1": 49.7
+  },
+  "frozen": {
+    "target_top1": 38.22115384615385,
+    "target_correct": 3816,
+    "target_corrupt": 24.845950704225352,
+    "decisions": [
+      156,
+      0,
+      0
+    ],
+    "source_examples": 2000,
+    "ever_count": 0,
+    "ever_pct": 0.0,
+    "ever_served_pct": 0.0,
+    "max_state_pct": 0.0,
+    "mean_served_pct": 0.0,
+    "frozen_source_top1": 49.65,
+    "mean_served_source_top1": 49.650000000000006,
+    "worst_source_top1": 49.65,
+    "final_source_top1": 49.65
+  }
+}

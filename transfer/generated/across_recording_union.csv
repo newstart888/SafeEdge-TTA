@@ -1,0 +1,15 @@
+bank,method,ever_union,monitor_n
+source,frozen,0,2000
+validation,frozen,0,2000
+source,margin_cert,39,2000
+validation,margin_cert,54,2000
+source,margin_emp5,43,2000
+validation,margin_emp5,55,2000
+source,msp_cert,69,2000
+validation,msp_cert,115,2000
+source,cap,18,2000
+validation,cap,12,2000
+source,vote,255,2000
+validation,vote,329,2000
+source,mean,2000,2000
+validation,mean,2000,2000

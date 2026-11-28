@@ -1,0 +1,18 @@
+{
+  "r18": {
+    "frames": 6644,
+    "recordings": 150,
+    "exact_masks": 2400,
+    "counterfactual_native_comparisons": 53152000,
+    "prediction_sha256": "d3492e3919d2b513ad320f20c28edf17cccf2f9202addeee5a65eda7723acaba",
+    "mask_sha256": "c1ef00ef03a5cc6d394ecc01af4ab1af6a23d58ed0b8f4285f0341836d1dba60"
+  },
+  "r50": {
+    "frames": 6644,
+    "recordings": 150,
+    "exact_masks": 2400,
+    "counterfactual_native_comparisons": 53152000,
+    "prediction_sha256": "7a642163c029bbf758226a8c429cf51f72655acb188e4ed5742660695b00d8fb",
+    "mask_sha256": "a1e6bf1c9bc646d0ccf98587fdd9130d6911e119ae48422861fa67488fc27050"
+  }
+}

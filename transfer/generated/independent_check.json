@@ -1,0 +1,25 @@
+{
+  "recordings": 150,
+  "images": 6644,
+  "methods": 7,
+  "source_banks": 2,
+  "probe_positions_per_bank": 2000,
+  "order_statistic_rank": 178,
+  "calibration_rows": 4000,
+  "checked_target_decisions": 46508,
+  "checked_recording_masks": 2100,
+  "checked_probe_memberships": 4200000,
+  "locked_manifest_verified": true,
+  "checked_summary_rows": 14,
+  "checked_paired_cluster_intervals": 28,
+  "float32_recalculation_minus_locked": {
+    "margin_cert": 1.9073486328125e-06,
+    "msp_cert": 1.949105036536114e-07,
+    "margin_emp5": -2.551078796403372e-06,
+    "vote_strength": 1.9073486328125e-06
+  },
+  "both_locked_cutoffs_strictly_below_current_rank": true,
+  "all_decisions_and_bits_equal": true,
+  "weights": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+  "device": "cuda"
+}

@@ -1,0 +1,7 @@
+dataset,bank,method,eligible,n
+core,protected_census,cert_margin,624,14994
+core,protected_census,emp_margin,711,14994
+core,protected_census,cert_msp,658,14994
+core,transfer,cert_margin,509,14991
+core,transfer,emp_margin,580,14991
+core,transfer,cert_msp,331,14991

@@ -1,0 +1,28 @@
+{
+  "seed": 2811202603,
+  "generator": "PCG64",
+  "draws": 8000,
+  "distinct": 7982,
+  "population": 1262967,
+  "excluded": 18200,
+  "classes": 1000,
+  "previous_ordered_ids_verified": [
+    4000,
+    50000
+  ],
+  "pool_sha256_newline_delimited": "7ae1fd823a65cca9fea059b17da149e604163c2d2fe486fbb0d381bbcc8bc0d0",
+  "overlapping_draws": {
+    "calibration": 23,
+    "previous_audit": 313
+  },
+  "checkpoint_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "locked_sha256": {
+    "holdout_audit/PROTOCOL.md": "9c01b4e660543a89ac73dab8bbc62e55b822c90ff3706b4b841f50878a258c39",
+    "holdout_audit/freeze.py": "d6ab4752ddd65d867a3925dc17d59316c236766ea7601ce5f2c7c9ee3e47af1b",
+    "transfer/locked/rules.json": "3ef93822323f5ce88eb993b3374b598ade5ee50c869763571153df15a8498277",
+    "evidence/from_pixels/iteration/imagenet/manifest.json": "a8aed73677d0bfc039476fc522c35d2cae3880474eb1dd5812824632226570ea",
+    "evidence/from_pixels/iteration/imagenet/train_audit_ids.json": "c265e3ac385563a72cede8f27415f0de77af9ebbb9bf7939f28ade707f07ddc2",
+    "evidence/from_pixels/iteration/imagenet/train_audit.py": "a2ab8a3cba7f9dc5246aa19b7893a0c327059e7df0c391bbf61122bf3b3f182f"
+  },
+  "draws_sha256": "65aea53ee5dae2c4353e2f45cf1d2f5af81d2f576cd97a47fea6680f56cec9eb"
+}

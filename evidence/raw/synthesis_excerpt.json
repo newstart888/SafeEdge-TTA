@@ -1,0 +1,22 @@
+[
+  {
+    "record": "xsim_stress.log",
+    "sha256": "59162730bd620d49c499751e826ecd568b194efe2dfc7dc1f3d273d7a5698015",
+    "lines": [
+      "CERTIFICATE_XSIM_PASS transactions=4096 cycles=73"
+    ]
+  },
+  {
+    "record": "route/utilization.rpt",
+    "sha256": "3d0cd2ce4f56cf479c3e8dc3ac46c183fc9298e6d2bfb0f8e299246f2bb7464f",
+    "lines": [
+      "| CLB LUTs                |  484 |     0 |          0 |   1182240 |  0.04 |",
+      "|   Register as Flip Flop |  630 |     0 |          0 |   2364480 |  0.03 |",
+      "| Block RAM Tile |    0 |     0 |          0 |      2160 |  0.00 |",
+      "| DSPs           |    1 |     0 |          0 |      6840 |  0.01 |",
+      "| CLB LUTs                   |  484 |    0 |    0 |   0.12 |   0.00 |   0.00 |",
+      "| Block RAM Tile             |    0 |    0 |    0 |   0.00 |   0.00 |   0.00 |",
+      "| DSPs                       |    1 |    0 |    0 |   0.04 |   0.00 |   0.00 |"
+    ]
+  }
+]

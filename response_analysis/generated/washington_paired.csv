@@ -1,0 +1,5 @@
+metric,method,reference,difference_pp,lower95_pp,upper95_pp
+native_target_accuracy,msp_cert,margin_cert,1.0234798314268514,0.30642242613519083,1.9163841944572695
+native_target_accuracy,msp_cert,frozen,2.5737507525587,1.2827902753031517,4.101266274533961
+source_mean_view_ever,msp_cert,margin_cert,0.108,0.079,0.138
+validation_mean_view_ever,msp_cert,margin_cert,0.154,0.117,0.19333333333333333

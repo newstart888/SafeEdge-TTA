@@ -1,0 +1,7 @@
+png,archive_member,session,object_id,category,frame_id,role,sha256,licence,dataset
+C_09_44_103.png,core50_128x128/s9/o44/C_09_44_103.png,9,44,cup,103,source window begins,9328e5f9296eda345df076ad4a45b5eafc37c3a84d407d1b0179247185b9f6ed,https://creativecommons.org/licenses/by/4.0/,https://vlomonaco.github.io/core50/
+C_09_44_112.png,core50_128x128/s9/o44/C_09_44_112.png,9,44,cup,112,source box score minimum,82c65e9b186339f678cc699a938dd980fe9ad318ff8e0a1f76f4a5b885478f69,https://creativecommons.org/licenses/by/4.0/,https://vlomonaco.github.io/core50/
+C_09_44_122.png,core50_128x128/s9/o44/C_09_44_122.png,9,44,cup,122,source window ends,5874c173b6ef340ae7b4d84418bdfbf075f58e71a4318e9754ea1d423416265b,https://creativecommons.org/licenses/by/4.0/,https://vlomonaco.github.io/core50/
+C_03_01_129.png,core50_128x128/s3/o1/C_03_01_129.png,3,1,plug adapter,129,frame-calibrated fallback,eed8ac81c799b423581f0bcfc469ec13fbb752ff1e850b041159f4e61a6cbe2c,https://creativecommons.org/licenses/by/4.0/,https://vlomonaco.github.io/core50/
+C_03_01_170.png,core50_128x128/s3/o1/C_03_01_170.png,3,1,plug adapter,170,frame-calibrated vote correction,30badfb19af08805346554bb285c8d289fba2718d355e5a0f54e2f56579da785,https://creativecommons.org/licenses/by/4.0/,https://vlomonaco.github.io/core50/
+C_03_01_267.png,core50_128x128/s3/o1/C_03_01_267.png,3,1,plug adapter,267,segment-calibrated vote correction,333efb1a3510ff3491f349725a797cde37d7eaa16b0b02456f8705bb268f73bb,https://creativecommons.org/licenses/by/4.0/,https://vlomonaco.github.io/core50/

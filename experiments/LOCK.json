@@ -1,0 +1,38 @@
+{
+  "locked_utc": "2026-11-28T09:15:41.455315+00:00",
+  "revision_inputs": {
+    "PROTOCOL.md": "d5920055f87a73b47785ba54d16e0fdc909c0651b3b3ab26ad831d08bb688eaa",
+    "split.csv": "153ac264ab8deb1db10fd81f9d932696256d51b140bd3267ecc6447ad7d15904",
+    "parameters.json": "57b6716cae132955e3442382141ae4ec709b1134df09f7f7dcbbf40396b7caa4",
+    "freeze.py": "c6a4f1f4a18237b0fbea3ed424b4fc115254ef01913878a40682837d3d3e879e"
+  },
+  "original_inputs": {
+    "temporal/routing/control/calibration.json": "782b673955bf0e7267cc92ac884380456ed0036709e2b0898895a0e009b27407",
+    "temporal/core50/settings.json": "e5a42207c18ddb7b6bb70c20745e4b7b6c55a821a3165003c3a9a00e38cc9191",
+    "temporal/vid/geometry.json": "f29da4a318ad85bde719eca2aba6f1165c03dfa850d3884941378eeccc799e9d",
+    "video/source_model.npz": "b5f59d6adc9b73871902e3601d82e6819f1015cf17ad433f53b2459d95d3afc9",
+    "imagenet/video_robust/frames.json": "28c2583e2ac0dcff861b1988e3656a93247dbb6213ee0632b2a704a384b31a9c",
+    "imagenet/video_robust/prefix256/frames.json": "3ffa0e39c5f8dbd1aaeb7fe27708691e06246d0335835f8a4740b8c6df434293",
+    "imagenet/video_robust/pooled.npy": "c68a05aa15c638553a492c19c523deab06d0ce1999b32f1cbecf313647d3f111",
+    "imagenet/manifest.json": "a8aed73677d0bfc039476fc522c35d2cae3880474eb1dd5812824632226570ea",
+    "imagenet/train_audit_ids.json": "c265e3ac385563a72cede8f27415f0de77af9ebbb9bf7939f28ade707f07ddc2",
+    "imagenet/video_robust/metadata/big_labels.json": "39e313dfd8c51bf0351caf1558f52a82964b0572c14e1f67d753d6575375becb",
+    "imagenet/video_robust/metadata/imagenet_class_index.json": "a1e7a966a1f601d39e4b43e119b3e7dd4a2ad3ea08cf69847cbaf021013767bc",
+    "imagenet/video_robust/metadata/imagenet_vid_class_index.json": "8c51ccfeef39cd19da092e0f8394389e65a373dd4bf60c46a3ee5fcb5b37fc69",
+    "imagenet/video_robust/metadata/labels.json": "05305af347c7a3fd5d2572f6b3a66a6eedfeff72cfab5651a46e01bd1d61b355",
+    "imagenet/video_robust/metadata/pmsets.json": "4f55d750e15318db48bad363cdde961387157d332fc8655a243a6c0eb6defc53",
+    "imagenet/video_robust/metadata/rev_wnid_map.json": "ed52575ad535f54569d7492ffdf6da8eb1d34d7f041066f50c2bef5d52335973",
+    "imagenet/video_robust/metadata/wnid_map.json": "eab7b5d9f62ea5f99e7adaa9a76826c5280c3b7f73a8ad84c6004169d80f7f11",
+    "imagenet/cache/head.npz": "c1a70ec94dbf771db1886088827c4f14a9e851b18e10d0b2ef81d65275bb4715",
+    "imagenet/cache/cal_clean.npy": "f7b7a5f1daf721afd65f59b414d807642fe06ecc6bdc17aac11c90ae2c29433a",
+    "imagenet/cache/anchor_clean.npy": "9c3df5994c6aa5960614b9c85127cfb098fab40cb98c9d25a5d7228fbf979c18",
+    "imagenet/cache/train_audit_clean.npy": "1fd0af14845e02ad9ff6fe1a48e50e1db0d8dcd9901de22c5e2b356f017dff18",
+    "imagenet/cache/val_clean.npy": "e48b1e42a9206cd2c7e5e296f5b3f34352cafb08d0957cb96e849d885847ca79",
+    "video/cache/session3.npz": "2287fee068875530af21d09e8e00a19166784b378e6743b217ed4f3bd43b2a21",
+    "video/cache/session7.npz": "bb0b083c5d391ecbc561b5374b4a0f6a6dd5a03d0205a7e64df4d1204650bfe6",
+    "video/cache/session8.npz": "aaa48aa05c8ed0857e4ae631fc815460d8b93ec4e4399ccec2cd98f6a3f9e176",
+    "video/cache/session9.npz": "3a27dcdeb5c4871a5b8cc450523eb14f8012fde32162882ec4ed95406b40884c",
+    "video/cache/session10.npz": "3acffeba793d7e3b6b3a9705c74f69b88c4a31ab460bc31604919e732f9eacff",
+    "video/cache/session11.npz": "8823917e5b67a7e33651783d14460992bfa82b9bc5fe331a96b1f9e7c7fde92c"
+  }
+}

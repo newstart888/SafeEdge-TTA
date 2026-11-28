@@ -1,0 +1,18 @@
+{
+  "checked_draws": 8000,
+  "score_sha256": "74cac3c49cfd9033c77f17a2e6ca56c895bb71c90b6c7f8fbffe9750c177c153",
+  "flagged": [
+    {
+      "draw": 7463,
+      "path": "train/n07613480/n07613480_7514.JPEG",
+      "file_sha256": "c31def1142d03a2e32b471bda0fb3ba97aeafad3092ad85a00268729d8dc1efd",
+      "related": [
+        {
+          "path": "train/n07613480/n07613480_7514.JPEG.repair_tmp",
+          "bytes": 124921,
+          "sha256": "212ae294d6e34bb4d0def3051ff9709ce6807eccd9ef8ac11e91366f60bb57be"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+dataset,bank,method,eligible,n
+vid,protected_draws,cert_margin,2043,50000
+vid,protected_draws,emp_margin,2238,50000
+vid,protected_draws,cert_msp,2293,50000
+vid,transfer,cert_margin,2707,50000
+vid,transfer,emp_margin,2956,50000
+vid,transfer,cert_msp,3192,50000

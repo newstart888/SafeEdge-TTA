@@ -1,0 +1,9 @@
+{
+  "temporal/core50/session10.npz": "7c6a984588e88b544e86fd55712c5095297a08c0247dc41af47298887a6415d8",
+  "temporal/core50/session3.npz": "175dbb73228e2466d849bf04ce0a83bb2b2df65bb60ce72d39c8e3bb5a023830",
+  "temporal/core50/session7.npz": "711847b02a479e872973cc36d4e6da7ce4b5943a4da98efdb1ea86d375960dd9",
+  "temporal/vid/temporal_traces.npz": "027c1941e98990ad7f72f04f889fc482bf30fa01abedbb3d377e76c2b125e06d",
+  "video/cache/session11.npz": "8823917e5b67a7e33651783d14460992bfa82b9bc5fe331a96b1f9e7c7fde92c",
+  "video/cache/session9.npz": "3a27dcdeb5c4871a5b8cc450523eb14f8012fde32162882ec4ed95406b40884c",
+  "video/source_model.npz": "b5f59d6adc9b73871902e3601d82e6819f1015cf17ad433f53b2459d95d3afc9"
+}

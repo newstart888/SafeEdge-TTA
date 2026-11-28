@@ -1,0 +1,6 @@
+Measured latency of the eight-coordinate appearance update on Tiny ImageNet.
+\textbf{a} The RK3588 NPU encodes the images and its CPU classifies and projects the features.
+The hybrid path sends projected coordinates to the VU9P for clipping and state selection.
+\textbf{b} Local CPU time from completion of projection to selection of the next state.
+\textbf{c} Time from 64 resident input tensors to state publication, including host-mediated SSH/JTAG communication on the FPGA path.
+Bars and labels denote medians and upper whiskers denote 95th percentiles over 312 batch measurements per local policy and 156 on the hybrid path. All paths replay the same 156 batches

@@ -1,0 +1,29 @@
+{
+  "sha256_inputs": {
+    "head.npz": "c1a70ec94dbf771db1886088827c4f14a9e851b18e10d0b2ef81d65275bb4715",
+    "cal_clean.npy": "f7b7a5f1daf721afd65f59b414d807642fe06ecc6bdc17aac11c90ae2c29433a",
+    "train_audit_clean.npy": "1fd0af14845e02ad9ff6fe1a48e50e1db0d8dcd9901de22c5e2b356f017dff18",
+    "val_clean.npy": "e48b1e42a9206cd2c7e5e296f5b3f34352cafb08d0957cb96e849d885847ca79",
+    "predictor_study_target_cache_r18.npz": "a3ae39db3e604f56b0518dfa7ea1efedc8b89b5a5ccf6fc7e52e7e4fefed97e2",
+    "transfer/locked/rules.json": "3ef93822323f5ce88eb993b3374b598ade5ee50c869763571153df15a8498277",
+    "transfer/locked/targets.csv": "0c6e095558f6285d0d399b03a0788b3dd3d75a5bf2b98fbe1d8051397447cfff",
+    "transfer/locked/monitors.csv": "43a9107289a384d75a49e5358c1466d3a50bb9b51734dcb75acffd2a40d14a5e",
+    "transfer/records/eligibility.csv": "8a9f688cb2938c1d70355d65b7f30486904ef5b981aed0f6629ee1e158b46fc4",
+    "transfer/records/predictions.csv": "12b5216c62e1ac51916edc430f183c5dda3f06f7d48ed4729e0479e4f6448c5d",
+    "transfer/records/ever_masks.csv": "98efbfe325833f59341c7e32e8f5c851cf6f6f1197cedea3e4d92bf32f424a4a",
+    "holdout_audit/scores.csv": "74cac3c49cfd9033c77f17a2e6ca56c895bb71c90b6c7f8fbffe9750c177c153",
+    "softmax_control/PROTOCOL.md": "e758a40c6b58b6f75b30f01efe5d576bc11fa965aa76ed301714c0dcb438e0f7"
+  },
+  "sha256_text_inputs_utf8_lf": {
+    "transfer/locked/rules.json": "b295279992d7cad7d158a2f41d7d788d58eba237866d780dc5929ded050eb201",
+    "transfer/locked/targets.csv": "b6ff150097171c2296ce5abe648e1a5c76d46c2740de94b48b2da4e9e259f3f6",
+    "transfer/locked/monitors.csv": "d8117930d73ac1e2d1661249c83f08b968bdb552dacc29d329e46286800f7744",
+    "transfer/records/eligibility.csv": "cdb58cf6e29a2122fed1ec430e67970c4453dce60215f15bbb4fd6cc468e803c",
+    "transfer/records/predictions.csv": "73213bf9837da4449182064d0cc629aff84423fd7990438953a35b6c02b1a800",
+    "transfer/records/ever_masks.csv": "8d1aba4231254e75865f4bbabbf26e7acf3ce9bd9842bfa943b98568aa055942",
+    "holdout_audit/scores.csv": "74cac3c49cfd9033c77f17a2e6ca56c895bb71c90b6c7f8fbffe9750c177c153",
+    "softmax_control/PROTOCOL.md": "e758a40c6b58b6f75b30f01efe5d576bc11fa965aa76ed301714c0dcb438e0f7"
+  },
+  "scores_sha256": "212cae7f4a6fb6de5f14383a191952cdf627bd8ab29b9ec35463e1d4725d62b5",
+  "numpy": "2.5.5"
+}

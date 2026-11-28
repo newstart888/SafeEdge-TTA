@@ -1,0 +1,91 @@
+{
+  "recordings": 150,
+  "objects": 50,
+  "calibration_draws": 4000,
+  "risk_budget_pct": 5,
+  "confidence_for_tolerance_fit": 0.95,
+  "rules": {
+    "tolerance": {
+      "cutoff": 0.21926031664717394,
+      "correct": 1554,
+      "frames": 6644,
+      "accuracy_pct": 23.389524382901865,
+      "fixed": 213,
+      "spoiled": 42,
+      "target_eligible": 2669,
+      "audit_eligible": 368,
+      "audit_n": 8000,
+      "source": {
+        "eligible": 82,
+        "n": 2000,
+        "mean_ever_pct": 0.21233333333333335,
+        "max_ever_pct": 0.7,
+        "over_5pct": 0,
+        "objects_over_5pct": 0,
+        "union_ever": 69
+      },
+      "validation": {
+        "eligible": 149,
+        "n": 2000,
+        "mean_ever_pct": 0.2926666666666667,
+        "max_ever_pct": 1.0,
+        "over_5pct": 0,
+        "objects_over_5pct": 0,
+        "union_ever": 115
+      }
+    },
+    "empirical": {
+      "cutoff": 0.2311618350833589,
+      "correct": 1566,
+      "frames": 6644,
+      "accuracy_pct": 23.57013847080072,
+      "fixed": 225,
+      "spoiled": 42,
+      "target_eligible": 2856,
+      "audit_eligible": 406,
+      "audit_n": 8000,
+      "source": {
+        "eligible": 93,
+        "n": 2000,
+        "mean_ever_pct": 0.22033333333333333,
+        "max_ever_pct": 0.75,
+        "over_5pct": 0,
+        "objects_over_5pct": 0,
+        "union_ever": 75
+      },
+      "validation": {
+        "eligible": 163,
+        "n": 2000,
+        "mean_ever_pct": 0.304,
+        "max_ever_pct": 1.0,
+        "over_5pct": 0,
+        "objects_over_5pct": 0,
+        "union_ever": 122
+      }
+    }
+  },
+  "paired_tolerance_minus_empirical_pp": {
+    "accuracy": {
+      "estimate": -0.1806140878988561,
+      "lower95": -0.3059516892499818,
+      "upper95": -0.07544892108042855
+    },
+    "source_mean_ever": {
+      "estimate": -0.008,
+      "lower95": -0.012666666666666666,
+      "upper95": -0.004
+    },
+    "validation_mean_ever": {
+      "estimate": -0.011333333333333334,
+      "lower95": -0.016666666666666666,
+      "upper95": -0.006666666666666667
+    }
+  },
+  "object_exceedance_exact_two_sided_95pct": [
+    0,
+    7.112173646419764
+  ],
+  "tolerance_target_predictions_matched": 6644,
+  "tolerance_recording_monitor_masks_matched": 300,
+  "tolerance_monitor_eligibility_flags_matched": 4000
+}

@@ -1,0 +1,19 @@
+{
+  "python": "3.12.7",
+  "numpy": "2.5.5",
+  "reencoded_inputs": false,
+  "calibration_recheck": {
+    "recomputed": [
+      0.004177446964289635,
+      0.004837077445559473,
+      0.02321321229561357
+    ],
+    "selected": {
+      "cert_margin": 177,
+      "emp_margin": 199,
+      "cert_msp": 176
+    }
+  },
+  "lock_sha256": "e4ece951562a4241c2237e71e6a0fa0d7c1dacc72b57018dd667ffccee998d15",
+  "script_sha256": "00a9986caa2c3c9c5bed20f1da69a2135bd91209926b222445432e23d9454d90"
+}

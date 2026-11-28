@@ -1,0 +1,13 @@
+{
+  "torch": "2.7.1+cu128",
+  "torchvision": "0.22.1+cu128",
+  "numpy": "2.5.5",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "python": "3.12.7",
+  "weights_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+  "source_mode": "historical features",
+  "frames": 6644,
+  "recordings": 150,
+  "lock_sha256": "32b262c1f9c4394ffebb47106b06df28b7fff86d0277745b60cb257b796334d8"
+}

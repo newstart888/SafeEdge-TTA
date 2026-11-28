@@ -1,0 +1,13 @@
+{
+  "history_frames": 16,
+  "appearance_batch": 64,
+  "fit_frames": 32,
+  "audit_frames": 32,
+  "example_segment": 20,
+  "epsilon": 0.05,
+  "delta": 0.05,
+  "basis": "frozen CORe50 ResNet-18 features and fitted ridge head",
+  "calibration": ["iteration/certificate/core.py:order_index", "iteration/video/shots/segment_eval.py:segments"],
+  "clip": ["iteration/video/evaluate.py:head_geometry", "iteration/video/evaluate.py:replay"],
+  "vote": ["iteration/temporal/core50/run.py:proposals", "iteration/temporal/routing/evaluate.py:threshold", "iteration/temporal/routing/evaluate.py:main"]
+}
