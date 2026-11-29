@@ -145,32 +145,44 @@ def plot(census, envelopes, out):
         "font.size": 8, "axes.linewidth": 0.65,
         "xtick.major.width": 0.65, "ytick.major.width": 0.65,
     })
-    fig, (left, right) = plt.subplots(1, 2, figsize=(6.35, 2.60), gridspec_kw={"width_ratios": [1.05, 1]})
-    fig.subplots_adjust(left=.092, right=.977, bottom=.21, top=.82, wspace=.58)
-    ink, frame_color, seg_color = "#2c3842", "#276982", "#995126"
+    fig, (left, right) = plt.subplots(1, 2, figsize=(6.65, 2.55))
+    fig.subplots_adjust(left=.087, right=.982, bottom=.215, top=.86, wspace=.41)
+    ink, accent = "#26333b", "#33657b"
     counts = np.bincount([r["exposed_frames"] for r in census if r["method"] == "frame"])
-    left.bar(np.arange(len(counts)), counts, width=.72, color=["#d8dddf"] + [frame_color] * (len(counts) - 1))
-    for i, h in enumerate(counts):
-        left.text(i, h + 7, str(h), ha="center", va="bottom", color=ink)
-    left.set(xticks=np.arange(len(counts)), ylim=(0, 450), yticks=[0, 100, 200, 300, 400],
-             xlabel="Exposed frames per 20-frame segment", ylabel="Number of segments")
-    left.set_title("a   Frame-calibrated box", loc="left", fontsize=9, fontweight="bold", pad=9)
-    ys, labs, colors = [], [], []
-    for i, method in enumerate(("frame", "segment")):
-        r = next(r for r in envelopes if (r["data"], r["method"]) == ("session9", method))
-        for j, key in enumerate(("frame", "segment")):
-            y = 3.5 - 2.3 * i - .7 * j
-            value = float(r[key + "_pct"])
-            color = frame_color if i == 0 else seg_color
-            right.barh(y, value, height=.35, color=color)
-            right.text(value + .8, y, f"{value:.2f}%", va="center", color=ink, fontsize=8)
-            ys.append(y)
-            labs.append("Frames" if key == "frame" else "Segments")
-        right.text(1.0, 4.14 - i * 2.3, method.capitalize() + " calibration", color=color, weight="bold")
-    right.set(yticks=ys, yticklabels=labs, ylim=(-.1, 4.62), xlim=(-1.4, 62), xticks=[0, 20, 40, 60],
-              xlabel="Exposed share of source units (%)")
-    right.tick_params(axis="y", length=0)
-    right.set_title("b   Source population exposure", loc="left", fontsize=9, fontweight="bold", pad=9)
+    centres = np.arange(len(counts))
+    left.bar(centres, counts, width=.70, color=["#e0e3e4"] + [accent] * (len(counts)-1),
+             edgecolor=ink, linewidth=.55, zorder=2)
+    for x, count in zip(centres, counts):
+        left.annotate(str(count), (x, count), xytext=(0, 2.5), textcoords="offset points",
+                      ha="center", va="bottom", color=ink)
+    left.set(xticks=centres, xlim=(-.6, centres[-1]+.6), ylim=(0, 450), yticks=[0, 100, 200, 300, 400],
+             xlabel="Exposed frames in a 20-frame segment", ylabel="Number of segments")
+    left.set_title("(a)  Frame calibration", loc="left", fontsize=9.5, pad=5)
+
+    # Group by the calibration unit. Each bar uses the denominator of the counted unit.
+    methods = ("frame", "segment")
+    population = [next(r for r in envelopes if (r["method"], r["data"]) == (m, "session9"))
+                  for m in methods]
+    positions = np.arange(len(methods))
+    for key, name, offset, color in [("frame", "Frames", -.18, "#e0e3e4"),
+                                      ("segment", "1-s segments", .18, accent)]:
+        values = [100 * int(r[key + "_exposed"]) / int(r[key + "s"]) for r in population]
+        np.testing.assert_allclose(values, [float(r[key + "_pct"]) for r in population])
+        bars = right.bar(positions + offset, values, width=.32, color=color,
+                         edgecolor=ink, linewidth=.55, label=name, zorder=2)
+        for bar, value in zip(bars, values):
+            right.annotate(f"{value:.2f}", (bar.get_x() + bar.get_width()/2, value),
+                           xytext=(0, 3), textcoords="offset points", ha="center", va="bottom")
+    right.set(xlim=(-.52, 1.52), ylim=(0, 55), yticks=np.arange(0, 51, 10),
+              xticks=positions, xticklabels=["Frame", "1-s segment"], xlabel="Calibration unit",
+              ylabel="Exposed share of source units (%)")
+    right.legend(loc="upper right", bbox_to_anchor=(.98, .98), frameon=False,
+                 handlelength=1.05, handletextpad=.5, borderaxespad=0, labelspacing=.35)
+    right.set_title("(b)  Source population exposure", loc="left", fontsize=9.5, pad=5)
+    for ax in (left, right):
+        ax.tick_params(axis="both", which="major", direction="out", length=2.7, pad=2.5)
+        ax.set_axisbelow(True)
+        ax.grid(axis="y", linewidth=.38, color="#e1e4e5")
     for ext in ("pdf", "svg", "png"):
         meta = {"CreationDate": None, "ModDate": None} if ext == "pdf" else ({"Date": None} if ext == "svg" else {})
         with matplotlib.rc_context({"svg.hashsalt": "paa-segments-v1"}):

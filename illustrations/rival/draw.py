@@ -3,6 +3,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import matplotlib as mpl
@@ -71,6 +72,7 @@ def reduce_data():
 
 
 def draw(rows, pool, output):
+    os.environ.setdefault("SOURCE_DATE_EPOCH", "0")
     plt.style.use(ROOT / "figure_style.mplstyle")
     mpl.rcParams.update({
         "font.size": 8, "axes.labelsize": 8,
@@ -82,51 +84,49 @@ def draw(rows, pool, output):
         "svg.hashsalt": 'paa-first-rival',
     })
     example = next(r for r in rows if r["exemplar"])
-    fig = plt.figure(figsize=(165/25.4, 74/25.4), facecolor="white")
-    left = fig.add_axes([.085, .205, .407, .538])
-    right = fig.add_axes([.640, .205, .339, .538])
-    fig.text(.012, .94, "a", fontsize=10, weight="bold")
-    fig.text(.047, .94, "How a lower-ranked rival reaches the winner", fontsize=8.7, weight="bold")
-    fig.text(.047, .862, f"Object {example['object']}, frame {example['frame']}  ·  frozen winner {example['frozen_winner']}", color=GREY)
-    fig.text(.555, .94, "b", fontsize=10, weight="bold")
-    fig.text(.590, .94, "All eight missed frames", fontsize=8.7, weight="bold")
-    fig.text(.590, .862, "Object / frame", color=GREY)
-    left.axhline(0, linewidth=.8, color=GREY)
-    left.set(xlim=(0,.139), ylim=(-1.5,8.3), yticks=[0,2,4,6,8], xticks=[0,.04,.08,.12],
-             xticklabels=["0",".04",".08",".12"], xlabel="Box radius  ρ", ylabel="Minimum logit gap  (×10⁻³)")
-    for spec, color, style, marker, face in (("first", FIRST, "-", "o", FIRST), ("runner", RUNNER, "--", "D", "white")):
-        x = np.array([0, .139])
-        y = (example[f"gap_{spec}"] - example[f"support_{spec}"] * x) * 1000
-        left.plot(x, y, color=color, linestyle=style, lw=1.45)
+    fig, (left, right) = plt.subplots(1, 2, figsize=(165/25.4, 72/25.4), facecolor="white")
+    fig.subplots_adjust(left=.089, right=.984, top=.83, bottom=.265, wspace=.51)
+    left.set_title(f"(a)  Object {example['object']}, frame {example['frame']}", loc="left", fontsize=9.2)
+    right.set_title("(b)  Missed source frames", loc="left", fontsize=9.2)
+    for ax in (left, right):
+        ax.set(xlim=(0, .14), xticks=[0, .04, .08, .12],
+               xticklabels=["0", "0.04", "0.08", "0.12"], xlabel="Box radius ρ")
+    left.axhline(0, linewidth=.65, color=GREY, zorder=0)
+    left.set(ylim=(-1.8, 8.3), yticks=[0, 2, 4, 6, 8], ylabel="Winner–rival logit gap (×10⁻³)")
+    handles = []
+    for spec, color, style, mark, fill, label in (
+        ("first", FIRST, "-", "o", FIRST, "First rival"),
+        ("runner", RUNNER, "--", "D", "white", "Frozen runner-up"),
+    ):
+        x = np.array(left.get_xlim())
+        gap, gain = example[f"gap_{spec}"], example[f"support_{spec}"]
+        y = (gap - gain*x)*1000
+        left.plot(x, y, color=color, linestyle=style, lw=1.2)
         tie = example["first_tie" if spec == "first" else "runner_tie"]
-        left.plot(tie, 0, marker=marker, markersize=4.3, markeredgewidth=1.0,
-                  markeredgecolor=color, markerfacecolor=face, zorder=5)
-    left.annotate(f"Class {example['first_rival']} · rank {example['first_rival_frozen_rank']}", xy=(.005, 7.4), xytext=(.019, 7.4),
-                  color=FIRST, weight="bold")
-    left.text(.068, 3.55, f"Class {example['runner_up']} · rank 2", color=RUNNER, weight="bold")
-    left.annotate(f"{example['first_tie']:.4f}", (example["first_tie"], 0),
-                  xytext=(4, 5), textcoords="offset points", ha="left", color=FIRST)
-    left.annotate(f"{example['runner_tie']:.4f}", (example["runner_tie"], 0),
-                  xytext=(-2, -11), textcoords="offset points", ha="right", color=RUNNER)
+        np.testing.assert_allclose(gap - gain*tie, 0, atol=1e-13)
+        left.plot(tie, 0, marker=mark, markersize=4.5, markeredgewidth=.9,
+                  markeredgecolor=color, markerfacecolor=fill, zorder=5)
+        offset = (4, 4) if spec == "first" else (-2, -5)
+        left.annotate(f"{tie:.4f}", (tie, 0), xytext=offset, textcoords="offset points",
+                      ha="left" if spec=="first" else "right", va="bottom" if spec=="first" else "top",
+                      color=color)
+        handles.append(mpl.lines.Line2D([], [], color=color, linestyle=style, marker=mark,
+                                        mfc=fill, mec=color, ms=4.5, lw=1.2, label=label))
 
     order = sorted(rows, key=lambda r: (-int(r["exemplar"]), r["object"], r["frame"]))
-    right.axvline(pool["cutoff"], color=GREY, lw=.95, ls=(0, (2, 2)))
-    right.text(pool["cutoff"], 1.045, f"Cutoff {pool['cutoff']:.4f}", transform=right.get_xaxis_transform(),
-               ha="center", va="bottom", color=GREY)
+    right.axvline(pool["cutoff"], color=GREY, lw=.8, ls=(0, (2, 2)))
     for i, row in enumerate(order):
-        right.plot([row["first_tie"], row["runner_tie"]], [i, i], lw=1.15, color="#68777D")
+        assert row["first_tie"] <= pool["cutoff"] < row["runner_tie"]
+        right.plot([row["first_tie"], row["runner_tie"]], [i, i], lw=.85, color="#6c6c6c")
         right.plot(row["first_tie"], i, "o", ms=4.2, color=FIRST)
-        right.plot(row["runner_tie"], i, "D", ms=3.9, mec=RUNNER, mfc="white", mew=1.0)
-    right.set(xlim=(.02,.138), ylim=(len(order)-.5,-.5), yticks=np.arange(len(order)),
-              yticklabels=[f"{r['object']} / {r['frame']}" for r in order], xticks=[.04,.08,.12],
-              xticklabels=[".04",".08",".12"], xlabel="Radius for a tie")
-    right.get_yticklabels()[0].set_weight("bold")
-    right.tick_params(axis="y", length=0, pad=5)
-    fig.legend(handles=[mpl.lines.Line2D([], [], marker="o", ls="", color=FIRST, markersize=4.3, label="First rival"),
-                        mpl.lines.Line2D([], [], marker="D", ls="", mec=RUNNER, mfc="white", markersize=4.0,
-                                         label="Frozen runner-up")],
-               loc="lower right", bbox_to_anchor=(.979,.004), borderaxespad=0, frameon=False, ncol=2,
-               handletextpad=.2, columnspacing=1.2, handlelength=1.0)
+        right.plot(row["runner_tie"], i, "D", ms=3.9, mec=RUNNER, mfc="white", mew=.9)
+    right.set(ylim=(len(order)-.5, -.5), yticks=np.arange(len(order)),
+              yticklabels=[f"{r['object']} / {r['frame']}" for r in order], ylabel="Object / frame")
+    right.tick_params(axis="y", length=0, pad=3)
+    handles.append(mpl.lines.Line2D([], [], color=GREY, linestyle=(0,(2,2)), lw=.85,
+                                    label=f"Runner-up cutoff ({pool['cutoff']:.4f})"))
+    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(.5,.006),
+               frameon=False, ncol=3, handletextpad=.4, columnspacing=1.25, handlelength=1.65)
     for ext in ("pdf", "svg", "png", "eps"):
         metadata = {"CreationDate": None, "ModDate": None} if ext == "pdf" else ({"Date": None} if ext == "svg" else {})
         fig.savefig(output / f"first_rival.{ext}", dpi=300, metadata=metadata)

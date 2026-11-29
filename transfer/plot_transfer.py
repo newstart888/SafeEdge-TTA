@@ -58,37 +58,44 @@ def draw(rows, out):
         "axes.labelcolor": '#212529', "xtick.color": '#343a40',
         "svg.hashsalt": 'external-turntable-v1',
     })
-    groups = [(label, list(values)) for label, values in groupby(rows, key=lambda r:r["category"])]
-    fig, axes = plt.subplots(1, 3, figsize=(6.55, 3.35), sharey=True,
-                             gridspec_kw={"width_ratios":[1.3, .95, .95]})
-    fig.subplots_adjust(left=.19, right=.975, top=.74, bottom=.145, wspace=.22)
+    groups = [(name, list(values)) for name, values in groupby(rows, key=lambda row: row["category"])]
+    fig, axes = plt.subplots(1, 3, figsize=(6.55, 3.15), sharey=True,
+                             gridspec_kw={"width_ratios": [1.12, 1, 1]})
+    fig.subplots_adjust(left=.18, right=.985, top=.805, bottom=.17, wspace=.22)
     settings = [
-        ("tolerance_gain","Tolerance vs. frozen","Net correct frames",[-3,0,3,6,9,12],"#14566b"),
-        ("empirical_increment","Empirical vs. tolerance","Net correct frames",[-1,0,1,2],"#7c4928"),
-        ("additional_probes","Empirical vs. tolerance","Additional probe changes",[0,1,2,3,4],"#7c4928"),
+        ("tolerance_gain", "(a) Tolerance − frozen", "Net correct frames", [-3, 0, 3, 6, 9, 12]),
+        ("empirical_increment", "(b) Empirical − tolerance", "Net correct frames", [-1, 0, 1, 2]),
+        ("additional_probes", "(c) Empirical − tolerance", "Extra probe changes", [0, 1, 2, 3, 4]),
     ]
-    for idx, (ax, (key, title, xlabel, ticks, color)) in enumerate(zip(axes, settings)):
-        ax.axvline(0, color="#83878a", lw=.7, zorder=0)
+    # The scatter marker has no stroke: visible area, including the legend, scales with object count.
+    color = "#264d60"
+    area = 10
+    for ax, (key, title, xlabel, ticks) in zip(axes, settings):
+        ax.set_axisbelow(True)
+        ax.grid(axis="y", color="#dadada", linewidth=.45)
+        ax.axvline(0, color="#747474", linewidth=.65, linestyle=(0, (3, 2)), zorder=1)
         for y, (_, records) in enumerate(groups):
-            ax.axhline(y, color="#e8e8e8", lw=.6, zorder=0)
-            count = Counter(row[key] for row in records)
-            for x, n in sorted(count.items()):
-                # Circle area scales with count at this exact integer coordinate.
-                ax.scatter(x, y, s=11*n, edgecolors="white", linewidths=.5, color=color, zorder=2)
-        ax.set_title(title, pad=12, fontsize=9.2, fontweight="bold")
-        ax.text(0, 1.15, chr(97+idx), ha="left", va="bottom", transform=ax.transAxes,
-                fontsize=11, fontweight="bold")
-        ax.set_xlabel(xlabel, labelpad=4, fontsize=8.8)
+            counts = Counter(row[key] for row in records)
+            assert ticks[0] <= min(counts) <= max(counts) <= ticks[-1]
+            ax.scatter(list(counts), [y] * len(counts), s=[area*n for n in counts.values()],
+                       edgecolors="none", facecolor=color, zorder=2)
+        ax.set_title(title, loc="left", pad=5, color="black", fontsize=9)
+        ax.set_xlabel(xlabel, labelpad=4, color="black", fontsize=9)
         ax.set_xticks(ticks)
-        ax.set_xlim(ticks[0]-.75,ticks[-1]+.75)
-        ax.tick_params(axis="x", length=3, labelsize=8)
-        ax.tick_params(axis="y", length=0, pad=5, labelsize=8.5)
-    handles=[axes[0].scatter([], [], s=11*n, facecolor="#546773", edgecolors="white", linewidths=.5)
-             for n in (1,3,5)]
-    fig.legend(handles, ["1 object", "3 objects", "5 objects"], loc="upper center", bbox_to_anchor=(.56,1.01),
-               ncol=3, frameon=False, handletextpad=.3, columnspacing=1.5)
-    axes[0].set_yticks(range(len(groups)), [k.replace("_"," ").capitalize() for k,_ in groups])
-    axes[0].set_ylim(len(groups)-.45,-.55)
+        if key == "tolerance_gain":
+            ax.set_xticks(range(ticks[0], ticks[-1] + 1), minor=True)
+            ax.tick_params(axis="x", which="minor", length=1.6, width=.5)
+        ax.set_xlim(ticks[0]-.8, ticks[-1]+.8)
+        ax.tick_params(axis="x", length=3, width=.65, labelsize=8.5, colors="black")
+        ax.tick_params(axis="y", length=0, pad=4, labelsize=8.5, colors="black")
+    sizes = [1, 4, 8]
+    handles = [axes[0].scatter([], [], s=area*n, facecolor=color, edgecolors="none") for n in sizes]
+    fig.legend(handles, [f"{n} object" if n == 1 else f"{n} objects" for n in sizes],
+               loc="upper center", bbox_to_anchor=(.56, 1), ncol=3, frameon=False,
+               handletextpad=.35, columnspacing=1.4, fontsize=9)
+    labels = [f"{key.replace('_', ' ').capitalize()} ({len(records)})" for key, records in groups]
+    axes[0].set_yticks(range(len(groups)), labels)
+    axes[0].set_ylim(len(groups)-.45, -.55)
     for ext in ("pdf","svg","eps"):
         fig.savefig(out / f"object_differences.{ext}", metadata={"Creator":"Matplotlib"})
     plt.close(fig)

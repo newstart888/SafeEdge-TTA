@@ -9,6 +9,7 @@ import subprocess
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 import numpy as np
 from PIL import Image
 
@@ -45,57 +46,60 @@ def timing_rows(raw):
     return rows
 
 
-def latency_panel(ax, rows, title, unit, ticks, upper, fmt):
-    colors = {"anchor": "#64757e", "box": "#21738a", "hybrid": "#ece9e4"}
-    labels = {"anchor": "Anchor\ngate", "box": "Local\nbox", "hybrid": "FPGA\nbox"}
-    for i, row in enumerate(rows):
-        median, p95, name = row["median"], row["p95"], row["policy"]
-        ax.bar(i, median, width=.65, facecolor=colors[name], linewidth=.65, edgecolor="#4e5c63",
-               hatch="///" if name == "hybrid" else None, zorder=2)
-        ax.vlines(i, median, p95, color="#26323a", lw=.85, zorder=3)
-        ax.hlines(p95, i-.12, i+.12, color="#26323a", lw=.85, zorder=3)
-        ax.text(i, median-0.035*upper, format(median, fmt), ha="center", va="top",
-                color="#212c32" if name == "hybrid" else "white", size=8.5, fontweight="bold",
-                bbox=dict(facecolor=colors[name], pad=.1, edgecolor="none"))
-    ax.set_title(title, loc="left", fontsize=10, fontweight="bold", pad=10)
-    ax.set_xticks(range(len(rows)), [labels[r["policy"]] for r in rows], linespacing=1.05)
-    ax.set_xlim(-.56,len(rows)-.44)
-    ax.set_ylim(0,upper)
-    ax.set_yticks(ticks)
-    ax.set_ylabel(unit, labelpad=2.5)
-    ax.tick_params(axis="x", length=0, pad=4)
-    ax.tick_params(axis="y", length=2.8, pad=2.5)
-    ax.grid(axis="y", color="#e2e7e9", lw=.55)
+def latency_panel(ax, rows, title, xlabel, limits, ticks, median_format):
+    labels = {"anchor": "Anchor gate", "box": "Local box", "hybrid": "Hybrid box"}
+    ink = "#25353e"
+    for y, row in enumerate(rows):
+        median, p95 = row["median"], row["p95"]
+        assert limits[0] <= median <= p95 <= limits[1]
+        ax.hlines(y, median, p95, color=ink, linewidth=.85)
+        ax.plot(median, y, marker="o", markersize=4.3, color=ink)
+        ax.plot(p95, y, marker="|", markersize=7, markeredgewidth=1, color=ink)
+        ax.annotate(format(median, median_format), (median, y), xytext=(-4, 0),
+                    textcoords="offset points", ha="right", va="center", fontsize=8.3)
+    ax.set(yticks=np.arange(len(rows)), yticklabels=[labels[r["policy"]] for r in rows],
+           ylim=(len(rows)-.5, -.5), xticks=ticks, xlim=limits, xlabel=xlabel)
+    ax.xaxis.labelpad = 1
+    ax.tick_params(axis="x", direction="out", length=2.5, pad=2)
+    ax.tick_params(axis="y", length=0, pad=4)
     ax.set_axisbelow(True)
+    ax.grid(axis="x", linewidth=.38, color="#e1e4e5")
+    ax.set_title(title, loc="left", fontsize=9.6, pad=4)
 
 
 def draw(out, rows):
     os.environ.setdefault("SOURCE_DATE_EPOCH", "0")
     plt.style.use(HERE.parent / "figure_style.mplstyle")
-    mpl.rcParams.update({
-        "font.size": 8.8, "axes.linewidth": 0.65,
-    })
-    photo = HERE/"hardware_pair.jpg"
+    mpl.rcParams.update({"font.size": 8.5, "axes.linewidth": .65})
+    photo = HERE / "hardware_pair.jpg"
     assert hashlib.sha256(photo.read_bytes()).hexdigest() == PHOTO_SHA256
-    fig = plt.figure(figsize=(6.75, 2.77))
-    fig.subplots_adjust(left=.018, right=.988, top=.836, bottom=.17, wspace=.42)
-    grid = fig.add_gridspec(1, 3, width_ratios=[1,.88,1.22])
-    board = fig.add_subplot(grid[0])
+    fig = plt.figure(figsize=(6.70, 3.00))
+    board = fig.add_axes([.014, .095, .307, .795])
     with Image.open(photo) as im:
         board.imshow(im, interpolation="none")
     board.set(xticks=[], yticks=[])
-    board.set_title("a   Device replay", loc="left", fontsize=10, fontweight="bold", pad=10)
-    labelbox = dict(facecolor="white", edgecolor="none", pad=2.5)
-    board.text(.035,.52,"RK3588\nNPU features\nCPU projection", transform=board.transAxes, fontsize=8.2,
-               va="bottom", ha="left", linespacing=1.08, bbox=labelbox)
-    board.text(.035,.028,"VU9P\nClip + select state", transform=board.transAxes, fontsize=8.2,
-               va="bottom", ha="left", linespacing=1.08, bbox=labelbox)
-    guard = [r for r in rows if r["timer"]=="guard"]
-    batch = [r for r in rows if r["timer"]=="batch"]
-    latency_panel(fig.add_subplot(grid[1]), guard, "b   CPU update", "Time (µs)",
-                  [0,100,200,300], 357, ".0f")
-    latency_panel(fig.add_subplot(grid[2]), batch, "c   Full 64-image batch", "Time (ms)",
-                  [0,100,200], 289, ".2f")
+    board.set_title("(a)  Test hardware", loc="left", fontsize=9.6, pad=4)
+    labelbox = dict(facecolor="white", edgecolor="none", pad=1.5)
+    board.text(.036, .52, "RK3588", transform=board.transAxes, fontsize=8.4,
+               va="bottom", ha="left", bbox=labelbox)
+    board.text(.036, .026, "VU9P", transform=board.transAxes, fontsize=8.4,
+               va="bottom", ha="left", bbox=labelbox)
+
+    guard = fig.add_axes([.466, .669, .518, .228])
+    latency_panel(guard, [r for r in rows if r["timer"] == "guard"],
+                  "(b)  State selection", "Local update time (µs)",
+                  (0, 350), np.arange(0, 351, 50), ".0f")
+    batch = fig.add_axes([.466, .155, .518, .285])
+    latency_panel(batch, [r for r in rows if r["timer"] == "batch"],
+                  "(c)  End-to-end batch", "Time per 64 images (ms)",
+                  (245, 270), [245, 250, 255, 260, 265, 270], ".2f")
+
+    # Both endpoints are percentiles of the observed batch times.
+    keys = [Line2D([], [], color="#25353e", linestyle="none", marker="o", markersize=4.3),
+            Line2D([], [], color="#25353e", linestyle="none", marker="|", markersize=7)]
+    guard.legend(keys, ["Median", "95th percentile"], loc="lower right",
+                 bbox_to_anchor=(1.009, 1.025), ncol=2, frameon=False, borderaxespad=0,
+                 handlelength=.85, handletextpad=.27, columnspacing=.7, fontsize=8.2)
     pdf=out/"device_replay.pdf"
     fig.savefig(pdf, dpi=450, metadata={"Creator":"Matplotlib"})
     plt.close(fig)

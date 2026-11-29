@@ -63,48 +63,49 @@ def draw(path,out,preview=None):
         "xtick.color": '#263037', "ytick.color": '#263037',
         "legend.frameon": False,
     })
-    fig,axes=plt.subplots(1,2,sharey=True,figsize=(6.30,2.76))
-    fig.subplots_adjust(left=.102,right=.985,top=.775,bottom=.19,wspace=.16)
-    audit={}
-    for ax,unit,title,bounds,ticks in zip(
-            axes,UNITS,["a   Frames (4,000 draws)","b   One-second segments (200 draws)"],
-            [(3,6.55),(0,13)],[[3,4,5,6],[0,2,5,8,10,13]]):
-        n,draws,_=UNITS[unit]
-        ax.set_title(title,loc="left",fontweight="bold",fontsize=9.3,pad=6)
-        ax.set_xlim(*bounds); ax.set_xticks(ticks)
-        ax.set_ylim(-1,102); ax.set_yticks([0,25,50,75,100])
-        ax.tick_params(width=.6,length=3,pad=3)
-        ax.grid(axis="y",color="#e2e5e6",lw=.6,zorder=0)
-        ax.axvline(5,color="#62696d",lw=.85,linestyle=(0,(1.4,2)),zorder=1)
-        audit[unit]={}
-        for rule in COLORS:
-            counts=groups[unit,rule]
-            metrics=analyze(counts,n)
-            audit[unit][rule]=metrics
-            # Right-continuous survival function: strict exceedance at every threshold x.
-            values,freq=np.unique(counts,return_counts=True)
-            x=100*values/n
-            survival=100*(len(counts)-np.cumsum(freq))/len(counts)
-            assert x.min()>=bounds[0] and x.max()<=bounds[1]
-            ax.step(np.r_[bounds[0],x,bounds[1]],np.r_[100,survival,0],where="post",
-                    color=COLORS[rule],linestyle=STYLES[rule],lw=1.65,zorder=3)
-            at5=metrics["exceeded_pct"]
-            assert np.isclose(at5,survival[np.searchsorted(x,5,side="right")-1])
-            ax.scatter(5,at5,s=20,marker="o" if rule=="tolerance" else "s",
-                       facecolor=COLORS[rule],edgecolor="white",linewidth=.6,zorder=4)
-            offset=(7,4) if rule=="empirical" else (-9,0)
-            align="left" if rule=="empirical" else "right"
-            ax.annotate(f"{at5:.2f}%",(5,at5),xytext=offset,textcoords="offset points",ha=align,
-                        color=COLORS[rule],fontsize=8.5,fontweight="bold",zorder=5,
-                        bbox=dict(facecolor="white",edgecolor="none",pad=.4))
-        for label,tick in zip(ax.get_xticklabels(),ticks):
-            if tick==5: label.set_fontweight("bold")
-    axes[0].set_ylabel("Calibration banks exceeding x (%)",labelpad=4,fontsize=9)
-    fig.text(.54,.034,"Source exposure threshold, x (%)",ha="center",fontsize=9)
-    handles=[Line2D([0],[0],color=COLORS[k],lw=1.65,ls=STYLES[k],label=LABELS[k]) for k in COLORS]
-    handles.append(Line2D([0],[0],color="#62696d",lw=.85,ls=(0,(1.4,2)),label="5% exposure budget"))
-    fig.legend(handles=handles,loc="upper center",bbox_to_anchor=(.53,.987),ncol=3,
-               columnspacing=1.7,handlelength=2.1,handletextpad=.5,borderaxespad=.1,fontsize=9)
+    fig, axes = plt.subplots(1, 2, sharex=True, sharey=True, figsize=(6.45, 2.78))
+    fig.subplots_adjust(left=.105, right=.985, top=.76, bottom=.20, wspace=.16)
+    bounds = (0, 13)
+    ticks = [0, 2.5, 5, 7.5, 10, 12.5]
+    audit = {}
+    for ax, unit, title in zip(axes, UNITS, ["(a) Frames (4,000 draws)", "(b) One-second segments (200 draws)"]):
+        n, _, _ = UNITS[unit]
+        ax.set_title(title, loc="left", fontsize=9.4, pad=5, color="black")
+        ax.set_xlim(*bounds)
+        ax.set_xticks(ticks, [str(v) for v in ticks])
+        ax.set_ylim(-2, 102)
+        ax.set_yticks([0, 25, 50, 75, 100])
+        ax.tick_params(width=.65, length=3, pad=3, colors="black", labelsize=8.5)
+        ax.grid(axis="y", color="#dedede", lw=.45)
+        ax.set_axisbelow(True)
+        ax.axvline(5, color="#666666", lw=.8, linestyle=(0, (1, 2)), zorder=1)
+        audit[unit] = {}
+        for rule, color in COLORS.items():
+            counts = groups[unit, rule]
+            metrics = analyze(counts, n)
+            audit[unit][rule] = metrics
+            values, freq = np.unique(counts, return_counts=True)
+            x = 100 * values / n
+            # At each observed exposure, its entire mass has dropped from the strict survival curve.
+            above = 100 * (len(counts) - np.cumsum(freq)) / len(counts)
+            assert bounds[0] <= min(x) and max(x) <= bounds[1]
+            ax.step(np.r_[bounds[0], x, bounds[1]], np.r_[100, above, 0], where="post",
+                    color=color, linestyle=STYLES[rule], lw=1.25, zorder=2)
+            at5 = metrics["exceeded_pct"]
+            assert at5 == above[np.searchsorted(x, 5, side="right") - 1]
+            ax.plot(5, at5, marker="o" if rule == "tolerance" else "s", ms=4,
+                    mfc="white" if rule == "empirical" else color, mec=color,
+                    mew=.85, ls="none", zorder=3)
+            label_left = unit == "frame" and rule == "tolerance"
+            ax.annotate(f"{at5:.2f}%", (5, at5), xytext=(-5 if label_left else 6, 4),
+                        textcoords="offset points", ha="right" if label_left else "left", va="bottom", color="black", fontsize=8.4, zorder=4)
+    axes[0].set_ylabel("Fits with exposure above x (%)", color="black", labelpad=3, fontsize=9)
+    fig.text(.55, .025, "Source exposure threshold, x (%)", ha="center", fontsize=9)
+    handles = [Line2D([0], [0], color=color, lw=1.25, ls=STYLES[rule], label=LABELS[rule])
+               for rule, color in COLORS.items()]
+    handles.append(Line2D([0], [0], color="#666666", lw=.8, ls=(0, (1, 2)), label="5% budget"))
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(.53, 1.0), ncol=3,
+               columnspacing=1.4, handlelength=1.9, handletextpad=.45, borderaxespad=.3, fontsize=9)
     for ext in ["pdf","eps"]:
         fig.savefig(out/f"bank_exposure.{ext}",facecolor="white")
     if preview: fig.savefig(preview,dpi=160,facecolor="white")

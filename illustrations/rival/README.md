@@ -2,11 +2,11 @@
 
 ## Suggested figure caption
 
-**A third-ranked class can reach the frozen winner before the runner-up.** (a) For object 45, frame 20 of CORe50 session 9, each line gives the smallest attainable logit gap between frozen winner 28 and the indicated rival over an appearance box of radius ρ. Class 16 starts farther behind than class 36, but its gap decreases faster. The respective ties occur at 0.0548 and 0.1268. Each line minimizes over all allowed states for its own rival. (b) Eight of the 608 frames exposed at the runner-up-derived cutoff would be missed by scoring the runner-up alone. Each row shows the earliest tie across all rivals and the tie with the frozen runner-up. Panel (a) uses the row with the largest difference between the two radii.
+**A third-ranked class can reach the frozen winner before the runner-up.** (a) For object 45, frame 20 of CORe50 session 9, each line gives the smallest attainable logit gap between frozen winner 28 and the indicated rival over an appearance box of radius ρ. Class 16 starts farther behind than class 36, but its gap decreases faster. The respective ties occur at 0.0548 and 0.1268. Each line minimizes over all allowed states for its own rival. (b) Eight of the 608 frames exposed at the runner-up-derived cutoff would be missed by scoring the runner-up alone. Each row shows the earliest tie across all rivals and the tie with the frozen runner-up. The two panels share a linear radius axis from 0 to 0.14. The dotted vertical line in (b) marks the runner-up-derived cutoff of 0.05824448. Panel (a) uses the row with the largest difference between the two radii.
 
 ## Reproduce
 
-Run `python illustrations/rival/draw.py` from the release root. Use `--output DIR` to regenerate into a separate directory. NumPy, SciPy and Matplotlib suffice. The 165 × 74 mm full-width plate is supplied as vector PDF, SVG with editable text, EPS and a 300-dpi PNG preview.
+Run `python illustrations/rival/draw.py` from the release root. Use `--output DIR` to regenerate into a separate directory. NumPy, SciPy and Matplotlib suffice. The 165 × 72 mm full-width plate is supplied as vector PDF, SVG with editable text, EPS and a 300-dpi PNG preview.
 
 [Representative frame, census and input digests](geometry.json) · [All eight frames and their line coefficients](missed_frames.csv)
 

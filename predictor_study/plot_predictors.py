@@ -64,37 +64,56 @@ def draw(raw,out,preview):
         "axes.edgecolor": '#535d63', "xtick.color": '#30393e',
         "ytick.color": '#30393e',
     })
-    fig,ax=plt.subplots(1,2,figsize=(6.6,2.88),gridspec_kw={"width_ratios":[1.08,1]})
-    fig.subplots_adjust(left=.092,right=.979,bottom=.20,top=.76,wspace=.66)
-    a,bx=ax
-    a.set_title("a   T3A source trajectories",loc="left",fontsize=9.5,fontweight="bold",pad=7)
-    a.grid(axis="y",color="#dce0e2",linewidth=.65)
-    a.set_axisbelow(True)
-    x=np.arange(6)
-    a.set_xticks(x,["Warm","1","4","16","32","End"]);a.set_xlim(-.18,5.25)
-    a.set_ylim(-2,102);a.set_yticks([0,25,50,75,100]);a.set_ylabel("Source monitor ever changed (%)")
-    a.set_xlabel("Preceding target frames",labelpad=5)
-    bx.set_title("b   Target accuracy",loc="left",fontsize=9.5,fontweight="bold",pad=7)
-    bx.axvline(0,color="#686f73",lw=.8,ls=(0,(2,1.5)))
-    bx.grid(axis="x",color="#e1e5e6",linewidth=.6);bx.set_axisbelow(True)
-    bx.set_yticks([3,2,1,0],["Warm only","Prior T3A","Same-frame T3A","Prior vote"])
-    bx.tick_params(axis="y",length=0,pad=3)
-    bx.set_ylim(-.48,3.48);bx.set_xlabel("Accuracy gain over frozen (pp)",labelpad=5)
-    for name,sgn in [("r18",1),("r50",-1)]:
-        sr=np.array(list(result[name]["source_trajectory"].values()))
-        c=COLORS[name];marker=MARKERS[name]
-        a.plot(x,sr[:,0],color=c,ls="-" if name=="r18" else "--",lw=1.35,zorder=2)
-        a.errorbar(x,sr[:,0],yerr=np.vstack([sr[:,0]-sr[:,1],sr[:,2]-sr[:,0]]).clip(min=0),fmt=marker,
-                   color=c,ms=3.5,capsize=2,capthick=.7,elinewidth=.85,zorder=3)
-        ps=np.array(list(result[name]["accuracy_gain"].values()))
-        y=np.arange(3,-1,-1)+sgn*.12
-        bx.errorbar(ps[:,0],y,xerr=[ps[:,0]-ps[:,1],ps[:,2]-ps[:,0]],fmt=marker,ms=4,color=c,
-                    elinewidth=1,capsize=2,capthick=.8)
-    bx.set_xlim(-1.8,7.5);bx.set_xticks([-1,0,2,4,6])
-    handles=[Line2D([0],[0],color=COLORS[k],marker=MARKERS[k],ms=4,
-             ls="-" if k=="r18" else "--",label=label) for k,label in [("r18","ResNet-18 (V1)"),("r50","ResNet-50 (V2)")]]
-    fig.legend(handles=handles,loc="upper center",bbox_to_anchor=(.51,.984),frameon=False,ncol=2,
-               handlelength=2.4,columnspacing=2.4,fontsize=9)
+    fig, (traj, effects) = plt.subplots(1, 2, figsize=(6.6, 2.85),
+                                        gridspec_kw={"width_ratios": [1.05, 1]})
+    fig.subplots_adjust(left=.092, right=.985, bottom=.20, top=.765, wspace=.67)
+    traj.set_title("(a) Source prediction changes", loc="left", fontsize=9.4, pad=5)
+    effects.set_title("(b) Target accuracy gains", loc="left", fontsize=9.4, pad=5)
+    for ax in (traj, effects):
+        ax.set_axisbelow(True)
+        ax.tick_params(colors="black", width=.65, length=3, labelsize=8.4)
+    traj.grid(axis="y", color="#dedede", linewidth=.45)
+    # 'end' occurs at a different frame count in each recording. Only fixed counts
+    # share this quantitative axis. The manuscript reports the final-state means.
+    checkpoints = np.array([0, 1, 4, 16, 32])
+    traj.set_xticks([0, 8, 16, 24, 32])
+    traj.set_xlim(-.9, 33.2)
+    traj.set_yticks([0, 25, 50, 75, 100])
+    traj.set_ylim(0, 100)
+    traj.set_ylabel("Monitor inputs ever changed (%)", color="black")
+    traj.set_xlabel("Preceding target frames", color="black", labelpad=4)
+    effects.axvline(0, color="#646464", lw=.7, ls=(0, (3, 2)))
+    effects.set_yticks([3, 2, 1, 0], ["Warm templates", "Prior T3A", "Same-frame T3A", "Prior vote"])
+    effects.tick_params(axis="y", length=0, pad=4)
+    effects.set_ylim(-.42, 3.42)
+    effects.set_xlim(-2.1, 7.6)
+    effects.set_xticks([-2, 0, 2, 4, 6])
+    effects.set_xlabel("Accuracy gain over frozen (pp)", color="black", labelpad=4)
+    handles = []
+    for key, name, offset, style in [
+            ("r18", "ResNet-18 (V1)", .14, "-"), ("r50", "ResNet-50 (V2)", -.14, "--")]:
+        color = COLORS[key]
+        marker = MARKERS[key]
+        fill = color if key == "r18" else "white"
+        values = np.array([result[key]["source_trajectory"][str(i)] for i in checkpoints])
+        traj.plot(checkpoints, values[:, 0], linestyle=style, color=color, lw=1, zorder=2)
+        # Draw the two percentile endpoints directly, including a zero-width interval at frame 0.
+        traj.vlines(checkpoints, values[:, 1], values[:, 2], color=color, lw=.85, zorder=3)
+        for bound in (1, 2):
+            traj.plot(checkpoints, values[:, bound], "_", color=color, ms=4, mew=.8, zorder=3)
+        traj.plot(checkpoints, values[:, 0], linestyle="none", marker=marker, color=color,
+                  markerfacecolor=fill, ms=3.5, mew=.8, zorder=4)
+        estimates = np.array(list(result[key]["accuracy_gain"].values()))
+        y = np.arange(3, -1, -1) + offset
+        effects.hlines(y, estimates[:, 1], estimates[:, 2], color=color, lw=1)
+        for bound in (1, 2):
+            effects.plot(estimates[:, bound], y, "|", color=color, ms=5, mew=.8)
+        effects.plot(estimates[:, 0], y, linestyle="none", marker=marker,
+                     markerfacecolor=fill, color=color, ms=4, mew=.85)
+        handles.append(Line2D([0], [0], color=color, marker=marker, markerfacecolor=fill,
+                              mew=.85, ms=4, ls=style, lw=1, label=name))
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(.52, 1), frameon=False,
+               ncol=2, handlelength=2, columnspacing=2, fontsize=9)
     for ext in ["pdf","eps"]:
         fig.savefig(out/f"predictor_comparison.{ext}",facecolor="white")
     if preview:fig.savefig(preview,dpi=150)

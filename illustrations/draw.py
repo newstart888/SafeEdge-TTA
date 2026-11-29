@@ -34,6 +34,7 @@ mpl.rcParams.update({
 
 
 def export(fig, out, name):
+    os.environ.setdefault("SOURCE_DATE_EPOCH", "0")
     for ext in ("pdf", "eps", "png"):
         meta = {"CreationDate":None, "ModDate":None} if ext == "pdf" else {}
         fig.savefig(out / (name+"."+ext), dpi=220, metadata=meta)
@@ -46,39 +47,55 @@ def heading(fig, x, y, letter, title):
 
 
 def stream(out):
-    d = np.load(RAW / "trajectory.npz")
-    updates, ids, changed = d["updates"], d["frame_ids"], d["changed"]
-    n = int(d["monitor_size"])
-    fig = plt.figure(figsize=(6.65,2.74))
-    left = fig.add_axes([.096,.24,.355,.55])
-    right = fig.add_axes([.605,.24,.350,.55])
-    heading(fig,.034,.925,"a","Changes on a single source recording")
-    heading(fig,.517,.925,"b","Changes across the source monitor")
-    fig.text(.065,.838,f"First object, {len(ids)} monitor frames", color=GRAY)
-    fig.text(.548,.838,f"All 50 objects, {n:,} monitor frames", color=GRAY)
-    # Each run of true values is drawn as a single, fully vector rectangle.
-    rects=[]
-    for y, row in zip(ids,changed.T):
-        edges = np.diff(np.r_[False,row,False].astype(int))
-        for start,end in zip(np.flatnonzero(edges==1),np.flatnonzero(edges==-1)):
-            rects.append([(start-.5,y-.5),(end-.5,y-.5),(end-.5,y+.5),(start-.5,y+.5)])
-    left.add_collection(PolyCollection(rects,facecolors=TEAL,edgecolors="none",antialiaseds=False))
-    left.set(xlim=(-.5,updates[-1]+.5),ylim=(ids[0]-.5,ids[-1]+.5),yticks=[0,100,200,299],ylabel="Monitor frame index")
-    for ax in (left,right):
-        ax.set_xlabel("Published update")
-        ax.set_xticks([0,64,128,192,234])
-    right.plot(updates,100*d["ever"]/n,color=TEAL,lw=1.6)
-    right.plot(updates,100*d["current"]/n,color=RUST,lw=.68)
-    right.set(xlim=(0,234),ylim=(0,19),yticks=[0,5,10,15],ylabel="Changed monitor frames (%)")
-    right.annotate(f"Ever   {100*d['ever'][-1]/n:.2f}%",(234,100*d['ever'][-1]/n),
-                   xytext=(-2,5),textcoords="offset points",ha="right",color=TEAL,fontsize=8,weight="bold")
-    right.annotate(f"Current   {100*d['current'][-1]/n:.2f}%",(234,100*d['current'][-1]/n),
-                   xytext=(-3,13),textcoords="offset points",ha="right",color=RUST,fontsize=8,weight="bold",
-                   bbox=dict(facecolor="white",edgecolor="none",pad=.1))
-    fig.patches.append(Rectangle((.095,.046),.014,.028,transform=fig.transFigure,color=TEAL,linewidth=0))
-    fig.text(.117,.043,"Disagrees with the frozen winner",fontsize=8)
-    fig.text(.603,.043,"A frame contributes once to the union.",fontsize=8)
-    export(fig,out,"stream_motivation")
+    with np.load(RAW / "trajectory.npz") as data:
+        updates = data["updates"]
+        ids = data["frame_ids"]
+        changed = data["changed"]
+        total = int(data["monitor_size"])
+        current, cumulative = data["current"], data["ever"]
+
+    np.testing.assert_array_equal(updates, np.arange(len(updates)))
+    np.testing.assert_array_equal(np.diff(ids), 1)
+    assert changed.shape == (len(updates), len(ids))
+    assert np.all(current <= cumulative) and np.all(np.diff(cumulative) >= 0)
+    assert not np.any(changed[0]) and current[0] == cumulative[0] == 0
+
+    ink = "#242424"
+    accent = "#186570"
+    fig, (left, right) = plt.subplots(1, 2, figsize=(6.65, 2.46))
+    fig.subplots_adjust(left=.085, right=.935, bottom=.205, top=.845, wspace=.34)
+    left.set_title("(a)  Frame-level disagreement", loc="left", fontsize=9.2, color=ink)
+    right.set_title("(b)  All monitor frames", loc="left", fontsize=9.2, color=ink)
+    # Each measured update occupies one column, centred on its integer index.
+    rectangles = []
+    for frame, disagreements in zip(ids, changed.T):
+        edges = np.diff(np.r_[False, disagreements, False].astype(int))
+        for start, stop in zip(np.flatnonzero(edges == 1), np.flatnonzero(edges == -1)):
+            x0, x1 = updates[start] - .5, updates[stop - 1] + .5
+            rectangles.append([(x0, frame-.5), (x1, frame-.5), (x1, frame+.5), (x0, frame+.5)])
+    left.add_collection(PolyCollection(rectangles, facecolors=accent, edgecolors="none", antialiaseds=False))
+    left.set(ylim=(ids[0]-.5, ids[-1]+.5), yticks=[0, 100, 200, 299], ylabel="Source frame ID")
+    for ax in (left, right):
+        ax.set_xlim(-.5, updates[-1]+.5)
+        ax.set_xticks([0, 50, 100, 150, 200, 234])
+        ax.set_xlabel("Update index")
+        ax.tick_params(colors=ink)
+        for spine in ax.spines.values():
+            spine.set_color("#555555")
+        for label in (ax.xaxis.label, ax.yaxis.label, ax.title):
+            label.set_color(ink)
+    right.step(updates, 100*cumulative/total, where="post", color=accent, lw=1.2,
+               label="Changed at least once")
+    right.step(updates, 100*current/total, where="post", color=ink, lw=.75,
+               linestyle=(0, (3, 1.15)), label="Currently changed")
+    right.set(ylim=(0, 20), yticks=[0, 5, 10, 15, 20], ylabel="Monitor frames (%)")
+    right.legend(loc="upper left", frameon=False, handlelength=1.65, handletextpad=.45,
+                 borderaxespad=.35, labelspacing=.25, fontsize=8)
+    for counts, color in [(cumulative, accent), (current, ink)]:
+        percent = 100*counts[-1]/total
+        right.annotate(f"{percent:.2f}%", (updates[-1], percent), xytext=(3, 0),
+                       textcoords="offset points", ha="left", va="center", fontsize=8, color=color)
+    export(fig, out, "stream_motivation")
 
 
 def method(out):
