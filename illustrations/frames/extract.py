@@ -2,12 +2,14 @@
 import argparse
 import csv
 import hashlib
+from io import BytesIO
 import json
 import struct
 import zipfile
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 REV = HERE.parents[1]
@@ -20,6 +22,23 @@ def write_csv(path, rows):
         writer = csv.DictWriter(stream, fieldnames=rows[0])
         writer.writeheader()
         writer.writerows(rows)
+
+
+def extract_full_size(archive, out):
+    """Recover the four larger photographs and verify the benchmark crop in each."""
+    dest = out / "full_size"
+    dest.mkdir(exist_ok=True)
+    with zipfile.ZipFile(archive) as images, (HERE / "full_size_manifest.csv").open(newline="", encoding="utf-8") as manifest:
+        for row in csv.DictReader(manifest):
+            data = images.read(row["archive_member"])
+            name = row["png"]
+            if hashlib.sha256(data).hexdigest() != row["sha256"]:
+                raise ValueError(f"Original image hash differs for {name}")
+            x, y, w, h = (int(row[key]) for key in ("crop_left", "crop_top", "crop_width", "crop_height"))
+            with Image.open(BytesIO(data)) as full, Image.open(out / name) as crop:
+                if full.size != (350, 350) or full.crop((x, y, x+w, y+h)).tobytes() != crop.tobytes():
+                    raise ValueError(f"Benchmark crop differs for {name}")
+            (dest / name).write_bytes(data)
 
 
 def main(archive, out, iteration=None):
@@ -104,6 +123,9 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive",type=Path,help="Authors' cropped 128-by-128 RGB archive")
     parser.add_argument("--iteration",type=Path,help="Original experiment's feature records, to regenerate target_decisions.csv")
+    parser.add_argument("--wide-archive",type=Path,help="Original 350-by-350 RGB archive for Figure 2")
     parser.add_argument("--out",type=Path,default=HERE)
     args=parser.parse_args()
     main(args.archive,args.out,args.iteration)
+    if args.wide_archive:
+        extract_full_size(args.wide_archive, args.out)

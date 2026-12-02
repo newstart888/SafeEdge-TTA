@@ -49,10 +49,19 @@ def framework(out):
     def title(x, top, label):
         text(x, top, label, size=9.5)
 
-    def photo(x, top, width, name):
-        a = axes(x, top, width, width)
-        with Image.open(FRAMES / name) as source:
+    photographs = {row["png"]: row for row in records("full_size_manifest.csv")}
+
+    def photo(centre, top, name):
+        width = 38
+        a = axes(centre-width/2, top, width, width)
+        row = photographs[name]
+        x, y, w, h = (int(row[key]) for key in ("crop_left", "crop_top", "crop_width", "crop_height"))
+        with Image.open(FRAMES / "full_size" / name) as source, Image.open(FRAMES / name) as crop:
+            assert source.size == (350, 350) and crop.size == (w, h)
+            assert source.crop((x, y, x+w, y+h)).tobytes() == crop.tobytes()
             a.imshow(np.asarray(source), interpolation="none")
+        for color, thickness in [(INK, .85), ("white", .45)]:
+            a.add_patch(Rectangle((x-.5, y-.5), w, h, fill=False, ec=color, lw=thickness))
         a.set(xticks=[], yticks=[])
 
     clip = records("cup_trace.csv")
@@ -79,7 +88,7 @@ def framework(out):
     span = trace.get_xlim()
     for fid in selected:
         x = 40 + 162 * (fid - span[0]) / (span[1] - span[0])
-        photo(x-20.5, 24, 41, f"C_09_44_{fid}.png")
+        photo(x, 24, f"C_09_44_{fid}.png")
 
     title(244, 2, "(b)  Segment calibration")
     cdf = records("calibration_ecdf.csv")
@@ -165,7 +174,7 @@ def framework(out):
     assert sum(past==emitted) == int(row["preceding_class_1_count"])
     gap = float(row["native_gap"])
     assert gap <= cutoffs["vote"]
-    photo(260, 199, 47, f"C_03_01_{fid}.png")
+    photo(283.5, 200, f"C_03_01_{fid}.png")
     text(317, 200, f"Frame {fid}: gap {gap:.6f}")
     text(317, 215, f"Frozen class {native}")
     text(317, 230, f"Voted class {emitted} ({sum(past==emitted)}/16)")

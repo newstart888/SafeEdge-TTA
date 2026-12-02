@@ -1,6 +1,6 @@
 # CORe50 figure photographs and numerical traces
 
-The PNGs in this directory reproduce the original 128 × 128 RGB images byte-for-byte. The images are from CORe50 by Vincenzo Lomonaco and Davide Maltoni. The figure resizes them and adds its own labels, axes and scores around them. The source images retain their original licence. [Dataset and download](https://vlomonaco.github.io/core50/) · [CC BY 4.0 licence](https://creativecommons.org/licenses/by/4.0/) · [Dataset paper, PMLR 78, 17–26 (2017)](https://proceedings.mlr.press/v78/lomonaco17a.html)
+The six PNGs in this directory reproduce the original benchmark crops byte-for-byte. The four PNGs under `full_size/` reproduce the 350 × 350 frames used in Fig. 2, as stored in the authors’ full-size RGB archive. The images are from CORe50 by Vincenzo Lomonaco and Davide Maltoni. The figure prints each full-size frame with an outline around its benchmark crop. The source images retain their original licence. [Dataset and download](https://vlomonaco.github.io/core50/) · [CC BY 4.0 licence](https://creativecommons.org/licenses/by/4.0/) · [Dataset paper, PMLR 78, 17–26 (2017)](https://proceedings.mlr.press/v78/lomonaco17a.html)
 
 ## Attribution and licence verification
 
@@ -18,8 +18,14 @@ The live examples come from session 3 and show object 1, a blue-and-white plug a
 
 ## Reproduction
 
-Use the original cropped RGB archive linked on the project page and run from the revision root. Python and NumPy suffice. `--out` accepts an optional separate output directory. Adding `--iteration PATH/TO/iteration` also reproduces the session-3 target decisions using the historical features and frozen head.
+Use the original cropped RGB archive linked on the project page and run from the revision root. The extraction uses Python, NumPy and Pillow. `--out` accepts an optional separate output directory. Adding `--iteration PATH/TO/iteration` also reproduces the session-3 target decisions using the historical features and frozen head.
 
 ```sh
 python illustrations/frames/extract.py /path/to/core50_128x128.zip --iteration /path/to/iteration
+```
+
+The original field of view is available in the authors’ full-size RGB collection. For each displayed image, `full_size_manifest.csv` gives the original ZIP member, SHA-256, and zero-based top-left coordinates and dimensions of the classifier crop in that image. Extracting the 128 × 128 patch reproduces every RGB value in the model’s source PNG. The figure embeds the four native 350 × 350 arrays at about 14.1 mm each when placed at 174 mm. [Original dataset downloads](https://vlomonaco.github.io/core50/#download) · [Full-size RGB archive](http://bias.csr.unibo.it/maltoni/download/core50/core50_350x350.zip)
+
+```sh
+python illustrations/frames/extract.py /path/to/core50_128x128.zip --wide-archive /path/to/core50_350x350.zip --out reproduced-frames
 ```
